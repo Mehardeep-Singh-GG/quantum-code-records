@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these constructions, Lean 4 proofs, or verification tools, please cite this work."
+type: software
+title: "Characteristic-Two Graph States Beyond n=2q, Algebraic Obstructions, and Level-2 Terwilliger Semidefinite Bounds for Absolutely Maximally Entangled States"
+authors:
+  - family-names: "Singh"
+    given-names: "Mehardeep"
+    affiliation: "Shri Jitendra Educational Institute"
+repository-code: "https://github.com/Mehardeep-Singh-GG/quantum-code-records"
+license: MIT
+date-released: "2026-12-13"
+keywords:
+  - absolutely maximally entangled states
+  - quantum error-correcting codes
+  - graph states
+  - finite fields
+  - Terwilliger algebra
+  - semidefinite programming
+  - Lean 4

@@ -1,0 +1,874 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks
+
+\hypersetup{
+  pdftitle={Characteristic-Two Graph States Beyond n=2q, Algebraic Obstructions, and Level-2 Terwilliger Semidefinite Bounds for Absolutely Maximally Entangled States},
+  pdfauthor={Mehardeep Singh}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\AME}{\operatorname{AME}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\!\langle #2 \rvert}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calS}{\mathcal{S}}
+
+\begin{document}
+
+\title[Characteristic-Two Graph States Beyond $n=2q$ and Qudit Terwilliger SDPs]{Characteristic-Two Graph States Beyond $n=2q$, Algebraic Obstructions, and Level-2 Terwilliger Semidefinite Bounds for Absolutely Maximally Entangled States}
+
+\author{Mehardeep Singh}
+\address{Shri Jitendra Educational Institute}
+\date{December 2026}
+
+\begin{abstract}
+An absolutely maximally entangled state $\AME(n,D)$ of $n$ $D$-level systems is a pure state whose reduced density matrices on all subsystems of at most $\lfloor n/2\rfloor$ parties are maximally mixed, equivalently a pure quantum error-correcting code $[[n,0,\lfloor n/2\rfloor + 1]]_D$. Recent constructions by Hontarenko and \.Zyczkowski established stabilizer $\AME(N,q)$ states for all $2 \le N \le 2q$ when $q \ge 3$ is an \emph{odd} prime power, while leaving even prime powers $q = 2^e$ and lengths $N > 2q$ open. In this work, we resolve two open parameter pairs in characteristic two and map the surrounding algebraic, entropic, and semidefinite programming (SDP) boundaries across open cells of the Huber--Wyderka table.
+
+First, we prove unconditionally that $\AME(15,8)$ ($[[15,0,8]]_8$) and $\AME(17,8)$ ($[[17,0,9]]_8$) exist as explicit $\Z_n$-circulant $\F_8$-graph states, demonstrating in particular that characteristic-two additive graph states surpass the $n = 2q$ threshold ($17 = 2\cdot 8 + 1$). Both witnesses are checked across $100\%$ of balanced bipartitions ($6{,}435$ and $24{,}310$ cuts, respectively, together with their induced $45$-qubit and $51$-qubit binary graphs) by independent exact-arithmetic routines and are formally kernel-certified in Lean~4.16.0 with zero external library dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms.
+
+Second, we establish structural no-go and characterization theorems explaining the frontier: (i)~the exact characteristic-two Artin--Schreier obstruction ($U = v^2+v$) to odd-characteristic mixed-row root counting, complementing the two-pole bordered-circulant obstruction of Hontarenko--\.Zyczkowski; (ii)~a boundary nonexistence proof for half-rate $[2q,q,q+1]_{q^2}$ Hermitian self-dual pure generalized Reed--Solomon codes at $k=q\ge 3$, alongside self-dual cyclotomic and repeated-root constacyclic obstructions; (iii)~an odd-$n$ versus even-$n$ graph-state entropy phase transition and projective unitary accounting showing $\AME(16,8)$ in $\Sp(8,\F_8)$ and $\mathrm{Sym}\text{-}U(8,\F_{64})$ is the unique open even-$n \le 24$ ($D \le 11$) cell with positive projective entropy, augmented by a superregular Hyperbolic Additive-Cauchy matrix $C_1$; (iv)~a deep-hole complete-arc equivalence excluding one-party extensions of several known parents; (v)~universal cyclotomic parity and weight-4 bilinear kernel obstructions for composite-dimension mixed-phase states; and (vi)~an exact Riemannian Hessian theorem proving that $16$-qubit binary stabilizer cut-projector states form strict local minima with quantized syndrome eigenvalues in $8\Z_{\ge 0}$ on the $\AME(8,4)$ purity landscape.
+
+Third, we formulate symmetry-reduced qudit Terwilliger SDP hierarchies ($\Sp(4,2)^n \rtimes S_n$ over $\Q$ for $d=4$ and $\SL(2,3)^n \rtimes S_n$ over $\Q(\sqrt{3})$ for $d=3$) incorporating general-$D$ Rains shadows, subsystem projectors, 3-copy partial-transpose cube identities, $S_3^n \rtimes S_n$ Brauer Schur--Weyl blocks ($W^{(3)}$) in pure $\Q$, squared partial-transpose constraints, Split-PT blocks, and $\ell=2$ state-polynomial relaxations. Calibrated with zero violation on $9$ feasible states and exact rational refutations on $5$ infeasible cases, the hierarchy remains feasible across all $12$ remaining open cells with $d \in \{3,4\}$, complemented by a catalog of exhaustive symmetry exclusions. We also record a column-indexing reconciliation in the December~2026 update of the Huber--Wyderka table between $D=9$ and $D=10$ for $15 \le n \le 18$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Reconciled Existence Landscape}
+\label{sec:intro}
+
+A pure quantum state $\ket{\psi} \in (\C^D)^{\otimes n}$ of $n$ qudits of local dimension $D \ge 2$ is \emph{absolutely maximally entangled}, written $\AME(n,D)$, if every reduced density matrix $\rho_A = \Tr_{A^c}\ketbra{\psi}{\psi}$ on any subset $A \subset [n] := \{0,\dots,n-1\}$ of cardinality $|A| \le k := \lfloor n/2\rfloor$ satisfies
+\begin{equation}
+\label{eq:ame-def}
+\rho_A = \frac{I_A}{D^{|A|}}.
+\end{equation}
+Equivalently, $\ket{\psi}$ spans a one-dimensional pure quantum error-correcting code $[[n,0,\delta]]_D$ of distance $\delta = \lfloor n/2\rfloor + 1$, saturating the quantum Singleton bound whenever $n$ is even~\cite{Scott2004,Helwig2012,Goyeneche2015,HuberGrassl2020}. Because condition~\eqref{eq:ame-def} at $|A|=k$ implies maximal mixing on all smaller subsystems by partial trace, verifying $\AME(n,D)$ requires certifying $\rho_A = D^{-k} I_{D^k}$ across all $\binom{n}{k}$ balanced bipartitions $(A,T)$ with $T = [n]\setminus A$ (or $\frac{1}{2}\binom{n}{k}$ nonredundant pairs when $n=2k$ is even).
+
+Determining the existence set of $(n,D)$ pairs remains an intricate open problem organized in the online Huber--Wyderka table~\cite{HuberWyderkaTable} and Grassl's code tables~\cite{GrasslCodeTables} (see~\cite{Rajchel2026} for a recent comprehensive survey). Substantial progress in 2024--2026 has dramatically reshaped this map:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Nonexistence and SDP bounds:} Ball, Moreno, and Simoens~\cite{BallMorenoSimoens2025} established a bijection between even-order prime-power stabilizer codes and binary stabilizer codes via trace-orthogonal bases, proving nonexistence of $[[8,0,5]]_4$ ($\AME(8,4)$ stabilizer). Cha~\cite{Cha2026} proved prime-power descent for composite-dimension stabilizer AME states, ruling out Pauli/$\Z_D$ stabilizer $\AME(n,6)$ and $\AME(n,10)$ states for all $n \ge 7$. W\'ojcik et~al.~\cite{Wojcik2026} ruled out canonical $\Z_D$ graph states for $n=4m$ and even $D$. Angl\`es Munn\'e, Nemec, and Huber~\cite{MunneNemecHuber2025} introduced a complete state-polynomial SDP hierarchy for qubit codes symmetry-reduced via the Terwilliger algebra~\cite{Gijswijt2006}, later upgrading numerical duals to exact algebraic $\mathrm{LDL}^{\mathrm{T}}$ certificates over $\Q(\sqrt{3})$~\cite{MunneHuber2026}; however, extending the Terwilliger SDP machinery to qudits ($D \ge 3$) remained open. Generalized LP bounds for defective $k$-uniform states~\cite{Ning2026,ZengZhang2026} reduce to standard Shor--Laflamme and Rains shadow inequalities~\cite{Rains1998,Rains1999shadow,Huber2018} at zero defect.
+\item \emph{Recent constructive advances:} Shi, Zhang, Zhao, and Li~\cite{Shi2026} settled all $7$-party states ($\AME(7,d)$ exists iff $d \ge 3$). Bevins and Bidav~\cite{BevinsBidav2026} constructed $[12,6,7]_{25}$, $[18,9,10]_{121}$, and $[18,9,10]_{169}$ Hermitian self-dual MDS codes, closing $\AME(12,5)$, $\AME(17,11)$, $\AME(18,11)$, $\AME(17,13)$, and $\AME(18,13)$. Hontarenko and \.Zyczkowski~\cite{Hontarenko2026} constructed a closed-form $q\times q$ bordered-circulant Hermitian self-dual MDS family $[2q,q,q+1]_{q^2}$ proving stabilizer $\AME(N,q)$ for \emph{every odd prime power} $q \ge 3$ and $2 \le N \le 2q$ (settling $D=9$ for $N \le 18$ and $D=11$ for $N \le 22$), while explicitly proving in Lemma~S11 that their two-pole kernel fails in characteristic~2 for $q = 2^r \ge 8$. In composite dimensions, Kitamura~\cite{Kitamura2026} and Atlas~\cite{Atlas2026} formally verified $\AME(9,6)$, $\AME(11,10)$, and $\AME(9,10)$ in Lean, while Pandya~\cite{Pandya2026a,Pandya2026b} constructed infinite coupled-branch families ($\AME(11,d)$ for all $d > 10$, $d \neq 12$, and $\AME(13,d)$ for $d \ge 421$) alongside a closed-form $\AME(13,26)$ mixed-phase state. On the variational side, real $\AME(4,6)$ families~\cite{Rather2022,Pandya2026real46,Hontarenko2026fls} and reinforcement learning~\cite{Gupta2026} clarified small non-stabilizer limits, with RL stalling at the exact $68/70$ cut ceiling on $\AME(8,4)$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig_ame_grid.pdf}
+  \caption{Reconciled existence landscape for $\AME(n,D)$ ($2 \le n \le 25$, $2 \le D \le 11$) incorporating literature through December~2026, our two newly proved characteristic-two constructions $\AME(15,8)$ and $\AME(17,8)$ (stars), our $D=9/10$ column reconciliation ($\text{Y26}$ vs.\ $?^*$), and the $12$ remaining open $d \in \{3,4\}$ cells certified feasible through Level-2 Terwilliger SDPs ($?s$).}
+  \label{fig:ame-grid}
+\end{figure}
+
+\begin{remark}[Table Reconciliation for $D=9$ and $D=10$ at $15 \le n \le 18$]
+\label{rem:huber-reconcile}
+In the December~2026 update of the online Huber--Wyderka table~\cite{HuberWyderkaTable}, the four entries $\AME(15,10)$, $\AME(16,10)$, $\AME(17,10)$, and $\AME(18,10)$ are marked as stabilizer states citing Hontarenko and \.Zyczkowski~\cite{Hontarenko2026}, while $\AME(15,9)$ through $\AME(18,9)$ are left blank. Because~\cite{Hontarenko2026} applies solely to odd prime powers $q$ ($D=9=3^2$, $2q=18$), whereas $D=10=2\times 5$ admits no stabilizer AME states for $n \ge 7$ by~\cite{Cha2026} and Pandya's coupled constructions~\cite{Pandya2026a} reach $\AME(15,2q)$ only for $q \ge 9$ ($D \ge 18$), this is an off-by-one column attribution: $\AME(15\text{--}18,9)$ are closed by~\cite{Hontarenko2026}, while $\AME(15\text{--}18,10)$ remain open (marked $?^*$ in Figure~\ref{fig:ame-grid}). Separately, we note that $\AME(15,5)$ remains blank in~\cite{HuberWyderkaTable}, whereas Pandya~\cite[App.~H]{Pandya2026b} cites an explicit symplectic stabilizer $[[15,0,8]]_5$ entry in~\cite{GrasslCodeTables}.
+\end{remark}
+
+\subsection{Summary of Contributions by Epistemic Tier}
+To maintain strict mathematical accountability, we partition all results of this paper into three distinct epistemic tiers:
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Unconditionally Proved New Constructions (Section~\ref{sec:constructions}).} We prove that $\AME(15,8)$ and $\AME(17,8)$ exist as explicit $\Z_n$-circulant $\F_8$-graph states (Theorem~\ref{thm:ame15-17}). Critically, $\AME(17,8)$ achieves $n = 2q + 1 > 2q$ in characteristic~2, breaking the $2q$ threshold beyond the odd-characteristic regime of~\cite{Hontarenko2026}. Both witnesses are independently verified in exact $\F_8$ and induced $\F_2$ arithmetic across $100\%$ of balanced bipartitions and formally kernel-proved in Lean~4.16.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, zero Mathlib).
+\item \textbf{Unconditionally Proved Algebraic and Structural Theorems (Sections~\ref{sec:algebraic}--\ref{sec:hessian}).} We prove: (a)~arbitrary-characteristic $\F_{p^e}$-graph-state exactness (Theorem~\ref{thm:fq-graph-ame}); (b)~the characteristic-two Artin--Schreier obstruction to mixed-row root counting (Theorem~\ref{thm:artin-schreier}), together with the Frobenius DFT pairing law and $\omega$-twisted char-2 Cayley parameterization (Theorem~\ref{thm:frobenius-cayley}); (c)~pure GRS nonexistence at the boundary $k=q \ge 3$ (Theorem~\ref{thm:grs-boundary}) plus cyclotomic and repeated-root constacyclic obstructions (Theorem~\ref{thm:constacyclic}); (d)~the odd-$n$ versus even-$n$ graph-state entropy transition and projective Hermitian unitary accounting (Theorem~\ref{thm:entropy}), paired with the superregular Hyperbolic Additive-Cauchy embedding into $\Sp(8,\F_8)$ (Theorem~\ref{thm:c1}); (e)~the deep-hole complete-arc equivalence (Theorem~\ref{thm:deep-hole}); (f)~the quadratic even-$N$ mixed-phase no-go (Theorem~\ref{thm:quad-even-nogo}), universal cyclotomic parity obstruction (Theorem~\ref{thm:cyclotomic-parity}), and weight-4 bilinear kernel obstruction (Theorem~\ref{thm:weight4-bilinear}); and (g)~the exact Riemannian Hessian quantization theorem at $16$-qubit cut-projector states (Theorem~\ref{thm:hessian}).
+\item \textbf{Computational SDP Feasibility Atlas and Exhaustive Exclusions (Sections~\ref{sec:sdp}--\ref{sec:exclusions}).} We formulate and benchmark the $d=4$ ($\Sp(4,2)^n \rtimes S_n$, pure $\Q$) and $d=3$ ($\SL(2,3)^n \rtimes S_n$, $\Q(\sqrt{3})$) Terwilliger hierarchies with exact Level-2 constraints. After calibrating on $9$ explicit feasible states and $5$ exact rational refutations, we find that all $12$ remaining open cells with $d \in \{3,4\}$ remain strictly feasible through the tested Level-2 constraints (Table~\ref{tab:sdp-atlas}). We further document exhaustive exclusions across over $200$ group-circulant, constacyclic, binary-graph, and projection families (Table~\ref{tab:exclusions-summary} and Appendix~\ref{app:exclusions}).
+\end{enumerate}
+
+\section{Characteristic-Two Graph States Beyond \texorpdfstring{$n=2q$}{n=2q}: \texorpdfstring{$\AME(15,8)$}{AME(15,8)} and \texorpdfstring{$\AME(17,8)$}{AME(17,8)}}
+\label{sec:constructions}
+
+\subsection{Arbitrary-Characteristic \texorpdfstring{$\F_{p^e}$}{F\_\{p\textasciicircum e\}}-Graph-State Criterion}
+Let $q = p^e$ be any prime power (even or odd), let $\Tr_{\F_q/\F_p}(z) := \sum_{r=0}^{e-1} z^{p^r}$ denote the absolute field trace, and let $\omega_p := e^{2\pi i/p}$ with additive character $\chi(z) := \omega_p^{\Tr_{\F_q/\F_p}(z)}$. Given an $n \times n$ symmetric matrix $\Gamma = \Gamma^{\mathrm{T}} \in \F_q^{n \times n}$ with zero diagonal ($\Gamma_{ii} = 0$, mandatory in characteristic~2 for additive stabilizer realization), define the weighted finite-field graph state
+\begin{equation}
+\label{eq:fq-graph-state}
+\ket{\psi_\Gamma} := q^{-n/2} \sum_{x \in \F_q^n} \chi\!\left(\sum_{0 \le i < j < n} \Gamma_{ij}\, x_i x_j\right) \ket{x} \in (\C^q)^{\otimes n}.
+\end{equation}
+Equivalently, $\ket{\psi_\Gamma}$ is the unique $+1$-eigenvector of the $n$ commuting Weyl--Heisenberg stabilizer generators $K_i = X_i(1) \prod_{j \neq i} Z_j(\Gamma_{ij})$ for $i \in \{0,\dots,n-1\}$ (written in the trace-pairing representation $X(a)\ket{t}=\ket{t+a}$, $Z(b)\ket{t}=\chi(bt)\ket{t}$). Note carefully that~\eqref{eq:fq-graph-state} places the sum strictly over $i < j$ rather than writing $\frac{1}{2} x^{\mathrm{T}} \Gamma x$, which is undefined when $p = 2$.
+
+\begin{theorem}[Arbitrary-Characteristic $\F_{p^e}$-Graph-State Exactness]
+\label{thm:fq-graph-ame}
+For any prime power $q = p^e$ (odd or even) and any symmetric zero-diagonal matrix $\Gamma \in \F_q^{n \times n}$, the state $\ket{\psi_\Gamma}$ of~\eqref{eq:fq-graph-state} is $\AME(n,q)$ (a pure $[[n,0,\lfloor n/2\rfloor + 1]]_q$ additive stabilizer state) if and only if for every balanced bipartition $(A, T)$ of $\{0,\dots,n-1\}$ with $|A| = k := \lfloor n/2\rfloor$ and $T = A^c$ ($|T| = n-k \ge k$),
+\begin{equation}
+\label{eq:gamma-rank}
+\rank_{\F_q}\big(\Gamma[T, A]\big) = k,
+\end{equation}
+or equivalently, there exist a $k$-element row subset $S \subseteq T$ and a matrix $V \in \F_q^{k \times k}$ such that $V \cdot \Gamma[S, A] = I_k$ over $\F_q$.
+\end{theorem}
+
+\begin{proof}
+Write $x = (x_A, x_T) \in \F_q^A \times \F_q^T$. Because $\Gamma$ is symmetric with $\Gamma_{ii}=0$, the upper-triangular quadratic form $Q_\Gamma(x) := \sum_{i < j} \Gamma_{ij} x_i x_j$ splits across $(A,T)$ as
+\[
+Q_\Gamma(x_A, x_T) = Q_{\Gamma[A,A]}(x_A) + Q_{\Gamma[T,T]}(x_T) + x_T^{\mathrm{T}}\, \Gamma[T,A]\, x_A,
+\]
+without requiring any factor of $1/2$. When forming $\psi_\Gamma(x_A, x_T)\overline{\psi_\Gamma(x'_A, x_T)}$, the pure-$T$ quadratic phase terms $Q_{\Gamma[T,T]}(x_T)$ cancel identically, leaving for any two retained configurations $x_A, x'_A \in \F_q^A$ the matrix entry
+\begin{equation}
+\label{eq:rhoA-graph}
+(\rho_A)_{x_A, x'_A} = q^{-n}\, \chi\big(Q_{\Gamma[A,A]}(x_A) - Q_{\Gamma[A,A]}(x'_A)\big) \prod_{t \in T} \sum_{y_t \in \F_q} \chi\!\Big(y_t\, \big(\Gamma[T,A](x_A - x'_A)\big)_t\Big).
+\end{equation}
+
+Since $\F_q/\F_p$ is separable, the bilinear pairing $(u,v) \mapsto \Tr_{\F_q/\F_p}(uv)$ is nondegenerate over $\F_p$: if $w \in \F_q^\times$, there exists $y \in \F_q$ with $\Tr_{\F_q/\F_p}(yw) = 1 \pmod p$, so $\sum_{y \in \F_q} \chi(yw) = 0$. Conversely, $\sum_{y \in \F_q} \chi(y \cdot 0) = q$. Therefore, for $x_A = x'_A$,~\eqref{eq:rhoA-graph} yields $(\rho_A)_{x_A, x_A} = q^{-n} \cdot q^{n-k} = q^{-k}$. For $x_A \neq x'_A$,~\eqref{eq:rhoA-graph} vanishes if and only if $\Gamma[T,A](x_A - x'_A) \neq 0 \in \F_q^T$. Thus $\rho_A = q^{-k} I_{q^k}$ holds for all $x_A, x'_A$ if and only if $\ker_{\F_q}(\Gamma[T,A]) = \{0\}$, i.e., $\rank_{\F_q}(\Gamma[T,A]) = k$. Over a field, full column rank $k$ is equivalent to the existence of $S \subseteq T$ with $|S| = k$ and $V = (\Gamma[S,A])^{-1}$.
+\end{proof}
+
+In characteristic $2$ ($q = 2^e$), fixing any trace-orthogonal (or polynomial) $\F_2$-basis $\{e_0,\dots,e_{e-1}\}$ of $\F_q/\F_2$ associates to $\ket{\psi_\Gamma}$ an $(en)$-qubit binary graph state via the trace matrix $B^{(ab)}_{rs} := \Tr_{\F_q/\F_2}(\Gamma_{ab} e_r e_s) \in \F_2$~\cite{BallMorenoSimoens2025}, whose $(e k) \times e(n-k)$ binary adjacency block across every $k$-party cut $(A,T)$ achieves $\F_2$-rank $e k$. Note that this gives an $en$-qubit state maximally mixed across all $k$-party $e$-qubit blocks (a $k$-block-uniform binary state, not a qubit AME state when $en \ge 8$).
+
+\subsection{Explicit \texorpdfstring{$\AME(15,8)$}{AME(15,8)} and \texorpdfstring{$\AME(17,8)$}{AME(17,8)} Witnesses}
+Fix the finite field $\F_8 = \F_2[\alpha]/(\alpha^3 + \alpha + 1)$. We encode elements of $\F_8$ both algebraically as powers of the primitive element $\alpha$ ($\alpha^7 = 1$) and as integers $u = a_0 + 2a_1 + 4a_2 \in \{0,\dots,7\}$ representing $a_0 + a_1 \alpha + a_2 \alpha^2$ (specifically: $1 = \alpha^0$, $2 = \alpha$, $4 = \alpha^2$, $3 = \alpha^3$, $6 = \alpha^4$, $7 = \alpha^5$, $5 = \alpha^6$). The absolute trace satisfies $\Tr_{\F_8/\F_2}(a_0 + a_1\alpha + a_2\alpha^2) = a_0$ (since $\Tr(1)=1$, $\Tr(\alpha) = \alpha + \alpha^2 + \alpha^4 = 0$, and $\Tr(\alpha^2) = 0$), so the trace matrix in the basis $\{1, \alpha, \alpha^2\}$ is
+\begin{equation}
+\label{eq:f8-trace-matrix}
+T_{\F_8} = \big(\Tr_{\F_8/\F_2}(\alpha^r \alpha^s)\big)_{0\le r,s \le 2} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \det_{\F_2}(T_{\F_8}) = 1.
+\end{equation}
+
+For an odd length $n = 2k+1$, a symmetric zero-diagonal $\Z_n$-circulant graph $\Gamma \in \F_q^{n \times n}$ has entries $\Gamma_{ij} = \gamma_{(j-i)\bmod n}$ with $\gamma_0 = 0$ and $\gamma_{n-d} = \gamma_d$, and is completely specified by its half-row vector $g = (\gamma_1, \dots, \gamma_k) \in \F_q^k$. Cyclic translation $i \mapsto i + 1 \pmod n$ and dihedral reflection $i \mapsto (-i)\bmod n$ preserve both $\Gamma$ and the cut rank $\rank_{\F_q}(\Gamma[T,A])$, compressing the $\binom{n}{k}$ balanced cuts into $\Z_n$-orbits and $D_n$-orbits.
+
+\begin{theorem}[Unconditional Construction of $\AME(15,8)$ and $\AME(17,8)$]
+\label{thm:ame15-17}
+Let $\F_8 = \F_2[\alpha]/(\alpha^3+\alpha+1)$ with integer encoding $a_0 + 2a_1 + 4a_2$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textup{\textbf{$\AME(15,8)$ ($[[15,0,8]]_8$):}} The symmetric $\Z_{15}$-circulant $\Gamma_{15} \in \F_8^{15 \times 15}$ generated by
+\begin{equation}
+\label{eq:g15}
+g_{15} = [1,\, 1,\, \alpha^4,\, \alpha^5,\, \alpha,\, 0,\, 0] \quad\text{(integer form } [1,\, 1,\, 6,\, 7,\, 2,\, 0,\, 0]\text{)}
+\end{equation}
+defines an exact $\AME(15,8)$ graph state ($10$-regular, $75$ nonzero edges). All $\binom{15}{7} = 6{,}435$ balanced cuts ($429$ cyclic orbits, $232$ dihedral orbits) achieve $\rank_{\F_8}(\Gamma_{15}[T,A]) = 7$. (Exhaustive $\Z_{15}$-circulant search yields $336$ solutions.)
+\item \textup{\textbf{$\AME(17,8)$ ($[[17,0,9]]_8$, exceeding $n=2q=16$):}} The symmetric $\Z_{17} \rtimes \{\pm 1, \pm 4\}$-circulant $\Gamma_{17} \in \F_8^{17 \times 17}$ generated by
+\begin{equation}
+\label{eq:g17}
+g_{17} = [1,\, \alpha,\, \alpha^6,\, 1,\, \alpha^6,\, \alpha,\, \alpha,\, \alpha] \quad\text{(integer form } [1,\, 2,\, 5,\, 1,\, 5,\, 2,\, 2,\, 2]\text{)}
+\end{equation}
+defines an exact $\AME(17,8)$ graph state ($16$-regular complete graph $K_{17}$ with three nonzero edge weights $\{1,\alpha,\alpha^6\}$ constant on the $\langle \pm 4\rangle \le \Z_{17}^\times$ orbits $\{1,4,13,16\} \mapsto 1$, $\{2,8,9,15\} \cup \{6,7,10,11\} \mapsto \alpha$, and $\{3,12,5,14\} \mapsto \alpha^6$). All $\binom{17}{8} = 24{,}310$ balanced cuts ($1{,}430$ cyclic orbits, $750$ dihedral orbits) achieve $\rank_{\F_8}(\Gamma_{17}[T,A]) = 8$. (Exhaustive $\Z_{17}$-circulant enumeration yields $12$ orbits modulo the full symmetry group $\F_8^\times \times \mathrm{Gal}(\F_8/\F_2) \times (\Z_{17}^\times/\{\pm 1\})$, while restricting to the order-$4$ multiplier manifold $\Z_{17}\rtimes \{\pm 1,\pm 4\}$ yields $48$ solutions out of $585$ $\F_8^\times$-normalized states, which merge under $\mathrm{Gal}(\F_8/\F_2) \times (\Z_{17}^\times/\langle \pm 4\rangle)$ into orbits of the full $\Z_{17}$-circulant classification.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:fq-graph-ame}, it suffices to exhibit, for each $\Z_n$-orbit (or $D_n$-orbit) representative cut $(A,T)$, a $k$-element subset $S \subseteq T$ and a $k\times k$ matrix $V \in \F_8^{k\times k}$ satisfying $V \cdot \Gamma[S,A] = I_k$ over $\F_8$, and to verify that the $n$-shifts (and reflections) of all orbit representatives cover $100\%$ of $\binom{n}{k}$ balanced cuts. This certificate has been checked independently in exact symbolic finite-field arithmetic and induced binary rank arithmetic (Table~\ref{tab:witnesses}), and formally verified from first principles in Lean~4.16.0 (Appendix~\ref{app:lean}), completing the proof unconditionally.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_circulant_graphs.pdf}
+  \caption{Weighted $\F_8$-circulant graph witnesses for $\AME(15,8)$ (left, $10$-regular on $15$ vertices with missing chords at distances $\pm 6,\pm 7$) and $\AME(17,8)$ (right, $16$-regular with three weights $\{1,\alpha,\alpha^6\}$ invariant under $x \mapsto \pm 4x \bmod 17$). Bold spokes from vertex~$0$ display the half-rows~\eqref{eq:g15} and~\eqref{eq:g17}.}
+  \label{fig:circulant-graphs}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Summary of the certified characteristic-two $\F_8$-graph constructions ($\F_8 = \F_2[\alpha]/(\alpha^3+\alpha+1)$). Both states are verified across $100\%$ of balanced bipartitions over $\F_8$ and on their induced $3n$-qubit binary graphs over $\F_2$, and are formally proved in Lean~4.16.0.}
+\label{tab:witnesses}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+State & Code & Sym. & Weights & Cuts & $\Z_n / D_n$ Orbits & Binary ($3n$-q) & Lean 4 \\
+\midrule
+$\AME(15,8)$ & $[[15,0,8]]_8$ & $\Z_{15}$ & $\{1,\alpha,\alpha^4,\alpha^5\}$ & $6{,}435$ ($\rank_{\F_8}=7$) & $429 / 232$ & $45$-q ($\rank_{\F_2}=21$) & Proved (\texttt{kernel\_rfl}) \\
+$\AME(17,8)$ & $[[17,0,9]]_8$ & $\Z_{17}\rtimes C_4$ & $\{1,\alpha,\alpha^6\}$ & $24{,}310$ ($\rank_{\F_8}=8$) & $1{,}430 / 750$ & $51$-q ($\rank_{\F_2}=24$) & Proved (\texttt{kernel\_rfl}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Non-Inclusion in Existing Families and Contrast with~\cite{Hontarenko2026}]
+Neither $(15,8)$ nor $(17,8)$ appears in the December~2026 Huber--Wyderka table~\cite{HuberWyderkaTable}, Grassl's tables~\cite{GrasslCodeTables}, Grassl--R\"otteler~\cite[Sec.~VI-F]{GrasslRoetteler2015} (which stop at $[14,7,8]_{64}$ over $\F_{64}$), Ball~\cite{Ball2021}, Hontarenko--\.Zyczkowski~\cite{Hontarenko2026}, Bevins--Bidav~\cite{BevinsBidav2026}, or Pandya~\cite{Pandya2026b}. Notice also why $\AME(15,8)$ and $\AME(17,8)$ cannot be deduced from an $\F_{64}$-linear Hermitian self-dual code by projection in our state of knowledge: both $\AME(16,8)$ ($[[16,0,9]]_8$) and $\AME(18,8)$ ($[[18,0,10]]_8$) remain open. Direct additive $\F_8$-graph optimization bypasses the unavailable even-length parent and achieves $n = 17 > 2q$ directly.
+\end{remark}
+
+\section{Algebraic Obstructions and Entropy Phase Transitions in Prime-Power Families}
+\label{sec:algebraic}
+
+Having constructed odd-length characteristic-two graph states up to $n = 2q+1$, we establish why characteristic-two extensions of odd-characteristic bordered-circulants, half-rate pure GRS codes, and even-$n$ graph states behave fundamentally differently. Full first-principles proofs of Theorems~\ref{thm:artin-schreier}--\ref{thm:c1} are provided in Appendix~\ref{app:algebraic}.
+
+\subsection{Artin--Schreier Obstruction and Frobenius DFT Pairing}
+In~\cite[Sec.~S4.2]{Hontarenko2026}, Hontarenko and \.Zyczkowski prove superregularity of their odd-characteristic bordered-circulant matrix $A_q$ via Lemma~S4, evaluating rational functions $\varphi(v) = f(v)/d_J(v)$ at opposite pairs $\{\theta x, -\theta x\}$ ($\theta^2 = \alpha \in \F_q^\times \setminus (\F_q^\times)^2$) and splitting $f(v) = P(v^2) + v Q(v^2)$ so that $\Norm(f(\theta x)) + \Norm(f(-\theta x)) = 2(P\overline{P} - U Q\overline{Q})|_{U=\alpha x^2}$ cannot vanish identically by opposite degree parity of $2\deg P$ and $2\deg Q + 1$. Meanwhile, in~\cite[Lemma~S11]{Hontarenko2026}, they proved that their constant-plus-two-poles kernel $f(t) = c_0 + c_1/(t+\theta) + c_2/(t+\bar{\theta})$ never satisfies $A\bar{A}^{\mathrm{T}} = I_q$ in characteristic~2 for $q \ge 8$. We prove that the underlying root-counting mechanism of Lemma~S4 itself breaks down in characteristic~2 via the Artin--Schreier involution.
+
+\begin{theorem}[Characteristic-Two Artin--Schreier Obstruction to Mixed-Row Root Counting]
+\label{thm:artin-schreier}
+Let $q = 2^e$, let $\theta \in \F_{q^2} \setminus \F_q$ satisfy $\theta^2 + \theta + \alpha = 0$ ($\bar{\theta} = \theta^q = \theta + 1$, $\alpha \in \F_q$), and let $U(v) := v^2 + v$ be the Artin--Schreier invariant under $v \mapsto v + 1$. Every polynomial $f \in \F_{q^2}[v]$ admits a unique decomposition $f(v) = P(U) + v Q(U)$ with $\deg P \le \lfloor \deg f / 2 \rfloor$ and $\deg Q \le \lfloor (\deg f - 1)/2 \rfloor$. At any conjugate pair $\{v, \bar{v} = v+1\}$ ($v = \theta + c$, $c \in \F_q$, so $U_0 := U(v) = \Norm(v) \in \F_q$),
+\begin{equation}
+\label{eq:artin-schreier-collapse}
+\Norm\big(f(v)\big) + \Norm\big(f(v+1)\big) = \Tr_{\F_{q^2}/\F_q}\!\big(P(U_0)\overline{Q(U_0)}\big) = P(U_0)\overline{Q(U_0)} + \overline{P(U_0)}Q(U_0).
+\end{equation}
+Consequently: (i)~the discriminant $\Tr_{\F_{q^2}/\F_q}(P(U)\overline{Q(U)})$ vanishes identically for every nonzero $f \in \F_q[v]$ (and whenever $P = \lambda Q$ with $\lambda \in \F_q$), failing to obstruct balanced-norm row functionals $a\varphi(v) + b\varphi(v+1)$ with $\Norm(a)=\Norm(b)$; and (ii)~scaling $v = \theta x$ replaces the uniform involution $v \mapsto -v$ with the $x$-dependent shift $v \mapsto v + x$, breaking $U(v)$ invariance across distinct rows $x \neq 1$.
+\end{theorem}
+
+For general group-circulant systematic generators $G = [I_m \mid B]$ over $\F_{q^2}$ indexed by an abelian group $H$ of order $m$ with $\exp(H) \mid (q^2 - 1)$ (so $\gcd(m,p)=1$), let $\hat{a}(\chi) := \sum_{h \in H} a(h)\chi(h)$ be the $\F_{q^2}$-valued finite Fourier transform of $B_{x,y} = a(y-x)$.
+
+\begin{theorem}[Frobenius DFT Pairing and Characteristic-Two $\omega$-Twisted Cayley]
+\label{thm:frobenius-cayley}
+\mbox{}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textup{\textbf{Frobenius Character-Pairing Law:}} Let $\sigma : \hat{H} \to \hat{H}$ be the involution $\sigma(\chi) := \chi^{-q}$. Then $B \bar{B}^{\mathrm{T}} = -I_m$ if and only if $\hat{a}(\chi)\,\overline{\hat{a}(\chi^{-q})} = -1$ for all $\chi \in \hat{H}$. Modes with $\mathrm{ord}(\chi) \mid (q+1)$ decouple ($\Norm(\hat{a}(\chi)) = -1$), whereas modes with $\mathrm{ord}(\chi) \nmid (q+1)$ couple in conjugate pairs $\{\chi, \chi^{-q}\}$.
+\item \textup{\textbf{Characteristic-Two $\omega$-Twisted Cayley Parameterization:}} In characteristic~$2$, the naive Cayley map $(I_k - S)(I_k + S)^{-1}$ collapses identically to $I_k$. Fix any $\omega \in \F_{q^2} \setminus \F_q$ ($\bar{\omega} \neq \omega$). For every Hermitian $S = \bar{S}^{\mathrm{T}} \in M_k(\F_{q^2})$ with $\det(\omega I_k + S) \neq 0$ and every $u \in \mu_{q+1} := \{z \in \F_{q^2}^\times : \Norm(z)=1\}$, $A := u(\bar{\omega} I_k + S)(\omega I_k + S)^{-1}$ satisfies $A \bar{A}^{\mathrm{T}} = I_k$. Conversely, for $k \le q$, every $A \in U(k, \F_{q^2})$ admits at least one $u \in \mu_{q+1}$ with $\det(I_k + u^{-1}A) \neq 0$, yielding a surjective parameterization of $U(k, \F_{q^2})$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Pure GRS Boundary and Constacyclic Obstructions}
+Ball~\cite[Thm.~5]{Ball2021} and Ball--Vilar~\cite{BallVilar2022} proved that Hermitian self-orthogonal generalized Reed--Solomon (GRS) codes $[n,k]_{q^2}$ cannot exist for $k \ge q+1$ (unless $n = q^2+1$ for specific parameters), closing pure GRS realizations of $\AME(14,4)$, $\AME(16,5)$, $\AME(16,7)$, $\AME(18,8)$, and $\AME(20,8)$. The boundary $k = q$ (which includes $\AME(16,8)$ via $[16,8,9]_{64}$) remained open to check directly.
+
+\begin{theorem}[Pure GRS Boundary No-Go at $k = q \ge 3$]
+\label{thm:grs-boundary}
+For every prime power $q \ge 3$, no half-rate $[2q, q, q+1]_{q^2}$ Hermitian self-dual pure GRS code exists for any evaluation set $S \subset \mathbb{P}^1(\F_{q^2})$ (in particular ruling out pure GRS realizations of $\AME(16,8)$).
+\end{theorem}
+
+\begin{proof}[Proof]
+Let $\calC = \mathrm{GRS}_q(S, v)$ with $|S| = 2q$ ($q \ge 3$) and nonzero scaling vector $v \in (\F_{q^2}^\times)^{2q}$; write $\lambda_i := v_i^{q+1} \in \F_q^\times$. Every integer $m \in \{0,\dots,q^2-1\}$ has a unique base-$q$ expansion $m = a + qb$ with $0 \le a, b \le q-1$.
+If $\infty \notin S$, Hermitian self-duality $\langle \mathrm{ev}_S(x^a), \mathrm{ev}_S(x^b)\rangle_H = 0$ for all $0 \le a, b \le q-1$ yields $\sum_{\alpha \in S} \lambda_\alpha \alpha^m = 0$ for all $0 \le m \le q^2-1$. Since $q \ge 3$ implies $q^2 - 1 \ge 2q - 1$, taking $0 \le m \le 2q-1$ forms an invertible $2q \times 2q$ Vandermonde system on $S$, forcing $\lambda_\alpha = 0$ for all $\alpha \in S$.
+If $\infty \in S$, set $S_0 := S \setminus \{\infty\}$ ($|S_0|=2q-1$). Because the $\infty$-coordinate of $\mathrm{ev}_S(x^a)$ is $v_\infty \delta_{a,q-1}$, pairing $x^a$ and $x^b$ yields $\lambda_\infty \delta_{a,q-1}\delta_{b,q-1} + \sum_{\alpha \in S_0} \lambda_\alpha \alpha^{a+qb} = 0$. For every $0 \le m \le q^2-2$, at least one of $a, b$ satisfies $\le q-2$, so $\sum_{\alpha \in S_0} \lambda_\alpha \alpha^m = 0$. Since $q \ge 3$ implies $q^2 - 2 \ge 2q - 2$, the $(2q-1)\times(2q-1)$ Vandermonde system on $S_0$ forces $\lambda_\alpha = 0$ for all $\alpha \in S_0$ (and then $a=b=q-1$ forces $\lambda_\infty = 0$), a contradiction. (See Appendix~\ref{app:algebraic} for the equivalent Lagrange-residue formulation.)
+\end{proof}
+
+Extending this algebraic classification to cyclic and constacyclic codes $\langle g(x) \rangle \subset \F_{q^2}[x]/(x^m - \lambda)$ ($\lambda \in \mu_{q+1}$) and their one-column extensions yields three exact obstructions:
+
+\begin{theorem}[Cyclotomic and Repeated-Root Constacyclic Obstructions]
+\label{thm:constacyclic}
+\mbox{}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textup{\textbf{Self-Dual Cyclotomic Obstruction:}} Whenever $-q \in \langle q^2 \rangle \pmod{m}$, every irreducible factor of $x^m - \lambda$ ($\lambda \in \mu_{q+1}$) is fixed under Hermitian conjugation ($e_i^* = e_i$), forbidding Hermitian self-orthogonal $[m, (m-1)/2]_{q^2}$ constacyclic codes. This closes $[13,6]_{16}$ ($\AME(14,4)$: $-4 \equiv 9 \in \langle 16\rangle \pmod{13}$), $[19,9]_{64}$ ($\AME(19,8)$: $-8 \equiv 64^2 \pmod{19}$), and $[23,11]_{121}$ ($\AME(23,11)$: $-11 \equiv 121^6 \pmod{23}$).
+\item \textup{\textbf{Extended Constacyclic Obstruction for $[15,7]_{64}$ ($\AME(16,8)$):}} For all $\lambda \in \mu_9 \subset \F_{64}^\times$, $x^{15}+\lambda$ factors over $\F_{64}$ with self-reciprocal degree $3$ (as $8(-j)\equiv j \pmod 3$) and conjugate pairs of degree sum $6$, forcing $\min\deg g = 3 + 6 = 9 > 8$. Hence no Hermitian self-orthogonal $[15,7]_{64}$ constacyclic code exists.
+\item \textup{\textbf{Repeated-Root Constacyclic Obstructions ($[15,7]_{25}$ and $[21,10]_{81}$):}} For $[15,7]_{25}$ ($\lambda \in \mu_6$, $\AME(15,5)$), irreducible cubics fail $3 \nmid 8$ while $\lambda = \pm 1$ yields three repeated factors forcing $\sum a_i \ge 9 > 8$. For $[21,10]_{81}$ ($\lambda \in \mu_{10}$, $\AME(21,9)$), $\gcd(21,10)=1$ reduces all $\lambda$ to the cyclic case, where all four self-orthogonal ideals have dual weight $\wt(h^*) = 8 < 11$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Graph-State Entropy Phase Transition, Projective Accounting, and Hyperbolic-Cauchy \texorpdfstring{$C_1$}{C1}}
+Let $P_q(r,c) := \prod_{j=c-r+1}^c (1 - q^{-j})$ denote the probability that a uniformly random $r \times c$ matrix over $\F_q$ has full rank $r$. Comparing rectangular cuts ($r=k$, $c=k+1$) at odd $n=2k+1$ with square cuts ($r=c=k$) at even $n=2k$ reveals a sharp phase transition in random $\F_q$-graph ensembles.
+
+\begin{theorem}[Graph-State Entropy Transition and Projective Unitary Accounting]
+\label{thm:entropy}
+\mbox{}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item For odd $n=2k+1$, $P_q(k, k+1) = 1 - O(q^{-2})$, giving positive unstructured $\F_q$-graph expected counts $\log_{10}\mathbb{E}[\#\AME]$ for $\AME(15,8)$ ($+44.57$) and in the $\Z_{17}\rtimes C_4$ quotient for $\AME(17,8)$ ($+0.66$ raw, $-0.18$ $\F_8^\times$-normalized; empirical $48/585 = 8.2\%$, exceeding random expectation by $\approx 72\times$). For even $n=2k$, $P_q(k, k) = 1 - q^{-1} - O(q^{-2})$, forcing $\log_{10}\mathbb{E} \le -223.31$ across all open even-$n > q+1$ graph ensembles (Figure~\ref{fig:entropy}a).
+\item In the full Hermitian unitary manifold $U(k,\F_{q^2})$ (identifying Jacobi complementary minors $(R,C) \leftrightarrow (R^c,C^c)$ modulo diagonal $\mu_{q+1}^{2k-1}$ scalings), among all open even-$n$ cells with $n \le 24$ and $D \le 11$, $\AME(16,8)$ is the \emph{sole} cell exhibiting positive projective manifold entropy in structured submanifolds: $\Sp(8,\F_8)$ ($Q A Q = \bar{A}$, $3{,}298$ minor orbits, $\mathrm{NET}_{\mathrm{proj}} = 82.62 - 80.71 = +1.91\text{ bits}$) and $\mathrm{Sym}\text{-}U(8,\F_{64})$ ($A=A^{\mathrm{T}}$, $3{,}298$ orbits, $\mathrm{NET}_{\mathrm{proj}} = 82.64 - 80.88 = +1.76\text{ bits}$), whereas $U(8,\F_{64})$ yields $-1.58\text{ bits}$ and all larger even-$n$ cells fall below $-56\text{ bits}$ (Figure~\ref{fig:entropy}b).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_entropy_landscape.pdf}
+  \caption{(a)~Odd-$n$ versus even-$n$ phase transition in expected solution count $\log_{10}\mathbb{E}$ for unstructured $\F_q$-graph states ($q \in \{4,5,7,8\}$). (b)~Projective Hermitian unitary net entropy $\mathrm{NET}_{\mathrm{proj}}$ (bits) across open even-$n$ cells ($n \le 24$, $D \le 11$): $\AME(16,8)$ in $\Sp(8,\F_8)$ and $\mathrm{Sym}\text{-}U(8,\F_{64})$ are the unique open cells with positive projective entropy.}
+  \label{fig:entropy}
+\end{figure}
+
+To exploit the positive entropy of $\Sp(8,\F_8)$ for $\AME(16,8)$ while avoiding $\F_8$-real minor failures, we introduce a superregular Cauchy seed tailored to characteristic~2.
+
+\begin{theorem}[Hyperbolic Additive-Cauchy $C_1$ Embedding in $\Sp(8,\F_8)$]
+\label{thm:c1}
+Over $\F_{64}$ ($\theta^2+\theta+\alpha=0$ with $\alpha \in \F_8$, $\bar{\theta}=\theta+1$), order $\F_8$ in four $(x, x+1)$ pairs $x_0,\dots,x_7$ and define $C_1 \in \F_{64}^{8\times 8}$ by $(C_1)_{ij} := (x_i + x_j + \theta)^{-1}$. Let $Q_8 = \diag(P_2,P_2,P_2,P_2)$ with $P_2 = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item $C_1$ is completely superregular ($12{,}869/12{,}869$ square minors nonzero) and satisfies $C_1 \overline{C_1}^{\mathrm{T}} = Q_8$, $Q_8 C_1 = \overline{C_1}$, and $Q_8 C_1 Q_8 = C_1$.
+\item For any block-diagonal factors $L = \diag(L_0,\dots,L_3)$ and $R = \diag(R_0,\dots,R_3)$ with $L_r = \bigl(\begin{smallmatrix}a_r & b_r \\ \bar{a}_r & \bar{b}_r\end{smallmatrix}\bigr)$ ($\Tr_{\F_{64}/\F_8}(a_r \bar{b}_r)=1$, $504$ choices) and $R_r = \bigl(\begin{smallmatrix}u_r & v_r \\ \bar{v}_r & \bar{u}_r\end{smallmatrix}\bigr) \in \mathrm{SU}(2,\F_{64})$ ($\Norm(u_r)+\Norm(v_r)=1$, $504$ choices), the matrix $A = L C_1 R$ lies in $\Sp(8,\F_8)$ ($A \bar{A}^{\mathrm{T}} = I_8$ and $Q_8 A Q_8 = \bar{A}$) and has identically \emph{zero} failures across all $34$ $\F_8$-real minor orbits.
+\end{enumerate}
+\end{theorem}
+
+Using $O(1)$ Cauchy--Binet minor-histogram updates inside this $\Sp(8,\F_8)$ manifold reaches $9/3{,}298$ failing orbits ($17/6{,}434$ independent minors), while exhaustive pair-row backtracking over $7.91 \times 10^9$ Depth-2 completions shows that the remaining $\approx 50.4$-bit Depth-2+3 branching factor prevents completing random Depth-1 prefixes without deeper algebraic structure.
+
+\subsection{Deep-Hole Lifting Equivalence and Complete-Arc Exclusions}
+A natural strategy for constructing odd-length stabilizer states $\AME(2k+1,q)$ is to append one party to a known even-length parent $\AME(2k,q)$. We prove that this reduction is governed entirely by classical covering radii.
+
+\begin{theorem}[Deep-Hole Lifting Equivalence]
+\label{thm:deep-hole}
+Extending any $\F_{q^2}$-linear Hermitian self-dual MDS code $\calC_{2k} = [2k,k,k+1]_{q^2}$ ($\AME(2k,q)$) via arbitrary $(X,Z)$ Pauli couplings on the added party (including \texttt{1+2k} bordered graph extensions) to a stabilizer $\AME(2k+1,q)$ state is equivalent to finding a vector $w \in \F_{q^2}^{2k}$ at Hamming distance $k$ from $\calC_{2k}$ (a deep hole), or equivalently a syndrome column extending $\calC_{2k}^\perp$ to a $[2k+1,k,k+2]_{q^2}$ MDS code. Exhaustive incremental-minor backtracking certifies $0$ deep holes (complete arcs) for the Grassl--R\"otteler/Ball $\AME(10,4)$, $\AME(14,5)$, $\AME(18,5)$, $\AME(18,7)$ parents and the Hontarenko--\.Zyczkowski $\AME(18,9)$ and $\AME(10,5)$ parents.
+\end{theorem}
+
+\section{Mixed-Phase Obstructions in Composite Dimensions}
+\label{sec:mixed-phase}
+
+In composite dimensions $D = 2q$ ($q$ an odd prime power), mixed-phase states~\cite{Kitamura2026,Pandya2026b} take the form
+\begin{equation}
+\label{eq:mixed-phase}
+\ket{\psi} = (2q)^{-N/2} \sum_{x \in \F_2^N,\, y \in \F_q^N} (-1)^{f(x)}\, \chi\!\left(\frac{1}{2} y^{\mathrm{T}} C y + x^{\mathrm{T}} B y + f_H(x)\right) \ket{x, y},
+\end{equation}
+where $C, H \in \F_q^{N \times N}$ are symmetric zero-diagonal and $f : \F_2^N \to \F_2$ is a Boolean phase function (quadratic $f_G(x) = \sum_{i<j} G_{ij} x_i x_j$ in the standard form). On any balanced cut $(A,T)$ with $|A|=k$, retained difference $\beta = x_A - x'_A \in \{0,\pm 1\}^A$, and $\delta = y_A - y'_A \in \F_q^A$, the traced $q$-ary sum vanishes unless $C_{TA}\delta = -B_{AT}^{\mathrm{T}}\beta$, in which case $c = H_{TA}\beta + B_{TA}\delta \in \F_q^T$ enters the binary trace factor $\sum_{x_T \in \F_2^T} (-1)^{f(x_A,x_T)\oplus f(x'_A,x_T)} \chi(c^{\mathrm{T}} x_T)$~\cite[Prop.~2]{Pandya2026b}. We establish three structural obstructions governing open cells such as $\AME(8,6)$, $\AME(10,6)$, and $\AME(13,10)$ (proofs in Appendix~\ref{app:mixed}).
+
+\begin{theorem}[Quadratic Even-$N \ge 8$ Mixed-Phase No-Go]
+\label{thm:quad-even-nogo}
+For every even $N = 2k \ge 8$ and every odd prime power $q$, no state of the quadratic form~\eqref{eq:mixed-phase} ($f = f_G$) is $\AME(N,2q)$.
+\end{theorem}
+
+\begin{theorem}[Universal Cyclotomic Parity Obstruction]
+\label{thm:cyclotomic-parity}
+Let $q$ be an odd prime with $\mathrm{ord}_q(2) = q - 1$ (including $q \in \{3, 5\}$), so that the cyclotomic polynomial $\Phi_q(z) = 1 + z + \dots + z^{q-1}$ is irreducible over $\F_2$. Let $f : \F_2^N \to \F_2$ be an \emph{arbitrary} Boolean function of any algebraic degree $1 \le \deg(f) \le N$. On any balanced cut $(A,T)$ ($|T| = m$) and soluble difference $(x_A, x'_A)$ with phase vector $c = (c_1,\dots,c_m) \in \F_q^m$: if $c \in (\F_q^\times)^m$ has no zero coordinate, then the residue-bucket parity polynomial $P_c(z) \equiv \prod_{j=1}^m (1 + z^{c_j}) \pmod{2,\, z^q-1}$ cannot lie in $\{0, \Phi_q(z)\}$, forcing $\sum_{x_T \in \F_2^T} (-1)^{f(x_A,x_T)\oplus f(x'_A,x_T)} \chi(c^{\mathrm{T}} x_T) \neq 0$. Consequently:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item Any mixed-phase $\AME(2k, 6)$ ($k \in \{4,5\}$) with arbitrary Boolean $f$ must satisfy $\mathrm{im}(H_{TA} - B_{TA}C_{TA}^{-1}B_{AT}^{\mathrm{T}}) \cap \{1,2\}^k = \emptyset$ on every cut (confining each image to a zero row or one of the $192$ ($k=4$) or $960$ ($k=5$) non-coordinate codimension-2 subspaces avoiding $\{1,2\}^k$).
+\item On $\AME(13,10)$ ($q=5, m=7$), every soluble binary kernel vector must induce at least one zero coordinate $c_j = 0$ regardless of $\deg(f)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Cauchy--Davenport and Weight-4 Bilinear Kernel Obstruction for $\AME(13,10)$]
+\label{thm:weight4-bilinear}
+In~\eqref{eq:mixed-phase} for $\AME(13,10)$ ($q=5$, $f=f_G$), let $\eta \in \ker_{\F_2}(G_{TA}) \setminus \{0\}$ with support $I \subseteq A$, and let $u := B_{AT} v_{TA} \in \F_5^A$ where $v_{TA}^{\mathrm{T}} C_{TA} = 0$. By the Cauchy--Davenport theorem over $\F_5$, $\sum_{i \in I} s_i u_i \not\equiv 0 \pmod 5$ holds for all sign choices $s \in \{\pm 1\}^I$ if and only if the nonzero entries $u^{\neq 0}$ satisfy $|u^{\neq 0}| \in \{1, 2, 3\}$ with opposite cosets $\{\pm 1\}, \{\pm 2\}$ for $|u^{\neq 0}|=2$ and matching cosets for $|u^{\neq 0}|=3$. Every vector $u \in (\F_5^\times)^w$ of weight $w \ge 4$ admits a zero signed sum, forcing $\ge w-3$ zeros in $u_I$ and leaving negative expected count ($\mathrm{NET} < -500$ bits) for bilinear couplings $x^{\mathrm{T}} B y$ even on an improved $13$-qubit binary graph $G_{\min}$ with $356$ kernel clauses (versus $468$ for Paley(13)).
+\end{theorem}
+
+\section{Qudit Terwilliger Algebras and Level-2 SDP Feasibility Atlas (\texorpdfstring{$d=3, 4$}{d=3,4})}
+\label{sec:sdp}
+
+We now turn to upper bounds and nonexistence tests in local dimensions $D \in \{3, 4\}$, generalizing the qubit Terwilliger and state-polynomial SDP framework~\cite{MunneNemecHuber2025,MunneHuber2026,Klep2024} to qutrits ($d=3$) and ququads ($d=4$). All derivations, congruence tables, generating linear forms, and explicit calibration graphs are given in Appendix~\ref{app:sdp}.
+
+\subsection{General-\texorpdfstring{$D$}{D} Rains Shadows and Independence from Level-1.5}
+For any orthonormal Weyl--Heisenberg/Pauli unitary basis $\{E_u\}$ of $(\C^D)^{\otimes n}$ ($\Tr(E_u^\dagger E_v) = D^n \delta_{u,v}$) and any pure $\AME(n,D)$ state $\rho = \ketbra{\psi}{\psi}$ of distance $\delta = \lfloor n/2\rfloor + 1$, the Shor--Laflamme weight distribution $A_w(\rho) := \sum_{\wt(u)=w} |\Tr(\rho E_u)|^2$ satisfies $A_0 = 1$, $A_1 = \dots = A_{\delta-1} = 0$, and $B_j = A_j$ under the $D^2$-ary Krawtchouk MacWilliams transform, uniquely determining $(A_w)_{w=0}^n \in \Q_{\ge 0}^{n+1}$. By~\cite{Rains1999shadow,Huber2018}, the true general-$D$ shadow polynomial is
+\begin{equation}
+\label{eq:rains-shadow}
+S(x, y) := D^{-n} A\big((D-1)x + (D+1)y,\; y-x\big) = \sum_{k=0}^n S_k\, x^{n-k} y^k = \sum_{k=0}^n \binom{n}{k} W_{\mathrm{sh}}(k)\, x^{n-k} y^k,
+\end{equation}
+with $S_k \ge 0$ for every valid quantum state (irrespective of whether $D$ is prime power or composite).
+
+\begin{proposition}[Independence of Rains Shadows from Level-1.5]
+\label{prop:shadow-indep}
+Level-1.5 symmetry-reduced positivity ($\tilde{\Gamma} \succeq 0$, $\tilde{\Gamma}^c \succeq 0$) together with subsystem projector equalities ($\mathrm{Proj}$) does not imply $S_0 \ge 0$: the SDP remains numerically feasible on $\AME(8,3)$ ($S_0 = -32/81$), $\AME(12,3)$ ($S_0 = -160/243$), and $\AME(12,4)$ ($S_0 = -81/1024$) if $S_0 \ge 0$ is omitted. Conversely, $S_0 < 0$ immediately refutes $\AME(8,3)$, $\AME(12,3)$, $\AME(12,4)$, and $\AME(20,4)$ ($S_0 = -26931/262144$), whereas all $12$ open $d \in \{3,4\}$ cells satisfy $S_k \ge 0$ for all $k$ (with tightest margins $W_{\mathrm{sh}}(1)=8/81$ on $\AME(11,3)$, $W_{\mathrm{sh}}(3)=16/729$ on $\AME(15,3)$, $W_{\mathrm{sh}}(0)=3/128$ on $\AME(8,4)$, and $W_{\mathrm{sh}}(1)=489/131072$ on $\AME(21,4)$).
+\end{proposition}
+
+\subsection{Exact Symmetry Reductions for \texorpdfstring{$d=4$}{d=4} and \texorpdfstring{$d=3$}{d=3}}
+For a state $\rho$ on $(\C^D)^{\otimes n}$, define the Hermitian moment matrix $\tilde{\Gamma}_{a,b} := \langle E_a \rangle \langle E_b^\dagger \rangle \langle E_a^\dagger E_b \rangle \succeq 0$ and its complement $\tilde{\Gamma}^c_{a,b} := |\langle E_{b-a} \rangle|^2 - \tilde{\Gamma}_{a,b} \succeq 0$ (arising from $\Tr(\rho M(v)M(v)^\dagger) \le \Tr(M(v)^\dagger M(v))$ for $M(v) = \sum_a v_a^* E_a \rho E_a^\dagger$).
+
+\begin{theorem}[$d=4$ $\Sp(4,2)^n \rtimes S_n$ Integer Terwilliger Decomposition]
+\label{thm:terw-d4}
+Identify the $16$ Hermitian two-qubit Paulis $\{I,X,Y,Z\}^{\otimes 2}$ with $\F_2^4$ via symplectic form $\langle u, v\rangle_s$. Under $\Sp(4,2) \cong S_6$ ($|\Sp(4,2)| = 720$), the $1$-site commutativity graph is $\mathrm{srg}(15,6,1,3)$, decomposing $\C^{16} = W_0^{(2)} \oplus V_9 \oplus V_5$ and partitioning pairs $(u,v)$ into $6$ orbitals $\mathbf{c} = (c_{00}, c_{10}, c_{01}, c_=, c_+, c_-)$ with multiplicity $\gamma_4(\mathbf{c})$. Symmetrizing $\frac{1}{2}(\tilde{\Gamma}+\tilde{\Gamma}^{\mathrm{T}})$ over $\Sp(4,2)^n \rtimes S_n$ forces $x_{\mathbf{c}} = 0$ for odd $c_-$, yields $S_3$-invariance under permutations of $(c_{10},c_{01},c_=)$, and enforces $x_{\mathbf{c}} = 0$ whenever any of $i, j, k \in \{1,\dots,\delta-1\}$. Irreps of $\Sp(4,2)^n \rtimes S_n$ are indexed by $(n_9, n_5, k)$ with $n_9 + n_5 \le n$, $c := n - n_9 - n_5$, and $0 \le k \le \lfloor c/2 \rfloor$ (size $\le n+1$). Under the positive diagonal congruence $D^{(4)}_{i_0} := 15^{i_0/2}\sqrt{\binom{c-2k}{i_0-k}}$, both primal $\widehat{B}^{(n_9,n_5,k)} \succeq 0$ and complement $\widehat{B}^{c\,(n_9,n_5,k)} \succeq 0$ blocks have exact rational entries in pure $\Q$ (Appendix~\ref{app:sdp}).
+\end{theorem}
+
+\begin{theorem}[$d=3$ $\SL(2,3)^n \rtimes S_n$ Phase-Factored Terwilliger Decomposition]
+\label{thm:terw-d3}
+Over $d=3$ ($\omega := e^{2\pi i/3}$), let $E_{r,s} := \omega^{2rs} X^r Z^s$ ($u=(r,s) \in \F_3^2$), so $E_u E_v = \omega^{\langle u,v\rangle_3} E_{u+v}$ and $\SL(2,3)$ acts via projective unitaries without phase twist. Under $\SL(2,3)^n \rtimes S_n$, pairs fall into $7$ orbitals $\mathbf{c} = (c_{00},c_{10},c_{01},c_=,c_{\mathrm{opp}},c_+,c_-)$. Because $-I \in \SL(2,3)$ is unitary, $\langle E_{-a}\rangle = \langle E_a \rangle \in \R$ and every averaged entry satisfies $\tilde{\Gamma}_{a,b} = \omega^{\langle a,b\rangle_3}\overline{\tilde{\Gamma}_{a,b}}$, forcing the exact phase factorization
+\begin{equation}
+\label{eq:d3-phase}
+x_{\mathbf{c}} = r_{\mathbf{c}}\, \eta_{(c_+-c_-)\bmod 3}, \qquad r_{\mathbf{c}} \in \R, \quad \eta_0 := 1,\; \eta_1 := e^{i\pi/3},\; \eta_2 := e^{-i\pi/3}.
+\end{equation}
+Global anti-unitary averaging $\tilde{\Gamma}_{\mathrm{sym}} := \frac{1}{2}(\tilde{\Gamma}(\rho) + \tilde{\Gamma}(\bar{\rho}))$ (which is valid globally, unlike site-wise conjugation) enforces $S_3 \times \Z_2$-invariance in $(c_{10},c_{01},c_=)$ and $c_+ \leftrightarrow c_-$. Under $\SL(2,3)$, $\C^9 = W_0^{(2)} \oplus V_3^{(+)} \oplus V_2^{(+)} \oplus V_2^{(-)}$, decomposing into irreps $(n_3, n_+, n_-, k)$ with conjugate pruning $n_+ \ge n_-$ (pure $\Q$ when $n_+ = n_-$, realified over $\Q(\sqrt{3})$ when $n_+ > n_-$ via congruence $D^{(3)}_{i_0} := 8^{i_0/2}\sqrt{\binom{c-2k}{i_0-k}}$). Crucially, the complement matrix $\tilde{\Gamma}^c_{a,b} = |\langle E_{b-a}\rangle|^2 - \tilde{\Gamma}_{a,b}$ carries \emph{no} $\eta$ phase factor on $|\langle E_{b-a}\rangle|^2$.
+\end{theorem}
+
+\subsection{Level-2 Hierarchy, Pure-\texorpdfstring{$\Q$}{Q} \texorpdfstring{$W^{(3)}$}{W(3)} Congruence, and Rational Certification}
+For every pure $\AME(n,D)$ state $\rho = \ketbra{\psi}{\psi}$, we strengthen Level-1.5 unconditionally using six classes of constraints (explicit formulas in Appendix~\ref{app:sdp}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Subsystem Projectors ($\mathrm{Proj}$):} For every $S \subseteq [n]$ of size $s \in \{\delta,\dots,n\}$, $\rho_{S^c} = D^{-(n-s)}I_{S^c}$ forces $\rho_S^2 = D^{-(n-s)}\rho_S$, yielding exact $\Q$-linear equalities on $\mathrm{Re}(x_{\mathbf{c}})$ with zero extra variables.
+\item \textbf{3-Copy Partial-Transpose Cube ($\mathrm{PT3}$):} For $s = |S| \le \lfloor n/2\rfloor$, $\mathrm{spec}(\rho^{\Gamma_S}) \subseteq \{0,\pm D^{-s}\}$ forces $\Tr((\rho^{\Gamma_S})^3) = \Tr((U_{(132)}^{\otimes S} \otimes U_{(123)}^{\otimes S^c})\rho^{\otimes 3}) = D^{-2s}$, giving exact $\Q$-linear equations on $x_{\mathbf{c}}$ (or $r_{\mathbf{c}}$).
+\item \textbf{$S_3^n \rtimes S_n$ 3-Copy Brauer SDP ($W^{(3)} \succeq 0$):} The $6^n \times 6^n$ permutation-Gram matrix $W^{(3)}_{\sigma,\tau} := \Tr(U_\sigma \rho^{\otimes 3} U_\tau^\dagger)$ (symmetrized globally as $\mathrm{Re}(W^{(3)}(\rho)) \succeq 0$ for $d=3$) block-diagonalizes into Schur--Weyl sectors $(m_1, m_s, m_E, k)$ of size $d_{\mathrm{blk}}+1 := m_E - 2k + 1 \le n+1$. Applying the congruence $D^{(W)}_s := \sqrt{\binom{d_{\mathrm{blk}}}{s}}$ clears all irrational $\sqrt{\binom{d_{\mathrm{blk}}}{s}/\binom{d_{\mathrm{blk}}}{r}}$ factors ($m_E \ge 5$) and, together with the period-6 global $\eta_{(c_+-c_-)\bmod 3}$ multiplier rule for $d=3$ ($\omega^{c_+-c_-}\eta_{(c_+-c_-)\bmod 3} \in \{\pm 1\}$), places \emph{every} $W^{(3)}$ block for $d \in \{2,3,4\}$ strictly inside $\Q$.
+\item \textbf{Partial-Transpose Square ($\mathrm{PT}_{\mathrm{sq}}$) and Split-PT Signed Blocks ($G^{(S,\pm)}$):} For $d=4$ and $1 \le s \le \lfloor n/2\rfloor$, $(\rho^{\Gamma_S})^2 = D^{-s} I_S \otimes \rho_{S^c}$ yields linear constraints $\mathrm{PT}_{\mathrm{sq}}(s,w)$, while the unitary diagonal gauge $D_S = \diag(\epsilon_S(a_S))$ converts $I_S \otimes \rho_{S^c} \pm \rho^{\Gamma_S} \succeq 0$ into $(\Sp(4,2)^s \rtimes S_s) \times (\Sp(4,2)^{n-s} \rtimes S_{n-s})$ blocks $G^{(S,\pm)} \succeq 0$ on existing variables.
+\item \textbf{$\ell=2$ State-Polynomial $Q_{a,b} = |\langle E_a\rangle|^2 |\langle E_b\rangle|^2$:} Incorporates $Q \ge 0$, $\Gamma - Q \succeq 0$, pair-MacWilliams transforms, and subset purity. For $d=3$, single-site $D_4$ copy analysis proves that \emph{all} pure states satisfy an $8$-fold $\Z_2^3$ symmetry ($c_{10} \leftrightarrow c_{01}$, $c_= \leftrightarrow c_{\mathrm{opp}}$, $c_+ \leftrightarrow c_-$), collapsing odd-$n_++n_-$ blocks and imaginary pair-MacWilliams rows.
+\item \textbf{Weighted-Frobenius Rational $\mathrm{LDL}^{\mathrm{T}}$ Dual Protocol:} Using block infinity-norm weights $w_b$, shifting inside the cone before unscaling, and solving the $w_b^{-2}$-weighted orthogonal projection onto $\ker(\mathcal{A}^*)$ recovers exact rational $\mathrm{LDL}^{\mathrm{T}}$ dual certificates over $\Q$ without cone-boundary failure.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Calibration of the qudit Terwilliger SDP hierarchy across $9$ explicit feasible states (checked via exact stabilizer/non-Clifford evaluations and Phase-I slack $t^*$) and $5$ exact rational infeasibility certificates. All $4$ newly constructed calibration states ($M_{9,3}, M_{10,3}, M_{10,4}, Q_{11,4}$) pass $100\%$ of balanced bipartitions.}
+\label{tab:sdp-calib}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Target $(n,D)$ & Status & Explicit Witness / Exact Dual Certificate & Min Eig / Dual Obj & Max Relaxed $t^*$ \\
+\midrule
+$\AME(6,2)$ & Feasible & Standard $[[6,0,4]]_2$ hexacode & $-4.21\times 10^{-16}$ & $-4.90\times 10^{-12}$ \\
+$\AME(4,3)$ & Feasible & Stab.\ \& non-Clifford LU ($+W^{(3)}$) & $-1.38\times 10^{-16}$ & $-6.43\times 10^{-16}$ \\
+$\AME(6,3)$ & Feasible & Stab.\ \& non-Clifford ($+W^{(3)}$) & $-1.32\times 10^{-16}$ & $-5.37\times 10^{-15}$ \\
+$\AME(9,3)$ & Feasible & Explicit $\F_3$-graph $M_{9,3}$ ($126/126$ cuts) & $-5.23\times 10^{-16}$ & $-2.17\times 10^{-12}$ \\
+$\AME(10,3)$ & Feasible & $5+5$ double-circulant $M_{10,3}$ ($252/252$) & $-2.16\times 10^{-16}$ & $-3.86\times 10^{-11}$ \\
+$\AME(4,4)$ & Feasible & Stab.\ \& non-Clifford LU ($+W^{(3)}, \mathrm{PT}_{\mathrm{sq}}$, Split-PT) & $-4.70\times 10^{-16}$ & $-5.78\times 10^{-12}$ \\
+$\AME(6,4)$ & Feasible & Explicit $\F_4$ state ($+W^{(3)}$) & $-4.98\times 10^{-16}$ & $-2.25\times 10^{-12}$ \\
+$\AME(10,4)$ & Feasible & $5+5$ double-circulant $M_{10,4}$ ($252/252$) & $-2.16\times 10^{-16}$ & $-2.07\times 10^{-11}$ \\
+$\AME(11,4)$ & Feasible & $11$-block binary graph $Q_{11,4}$ ($462/462$) & $-3.23\times 10^{-16}$ & $-7.42\times 10^{-11}$ \\
+\midrule
+$\AME(7,2)$ & \textbf{Infeasible} & Exact $40$-block $\Q$ $\mathrm{LDL}^{\mathrm{T}}$ Terwilliger dual & $-3611027/391378894848$ & $-2.67\times 10^{-5}$ \\
+$\AME(8,3)$ & \textbf{Infeasible} & Exact rational Rains shadow $S_0$ & $-32/81$ (dual $-64/81$) & $-0.790123$ \\
+$\AME(12,3)$ & \textbf{Infeasible} & Exact rational Rains shadow $S_0$ & $-160/243$ (dual $-320/243$) & $-1.316872$ \\
+$\AME(12,4)$ & \textbf{Infeasible} & Exact rational Rains shadow $S_0$ & $-81/1024$ (dual $-81/64$) & $-1.265625$ \\
+$\AME(20,4)$ & \textbf{Infeasible} & Exact rational Rains shadow $S_0$ & $-26931/262144$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Complete Level-2 Terwilliger SDP feasibility atlas across all $12$ remaining open $d \in \{3,4\}$ cells. Every tested relaxation achieves near-zero Phase-I slack $t^* \approx 0$ within solver precision ($\mathrm{rel\_pinf} \le 3.1\times 10^{-13}$, $\mathrm{rel\_dinf} \le 3.8\times 10^{-7}$); no Level-2 refutation occurs on any of these $12$ cells.}
+\label{tab:sdp-atlas}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Cell & Hierarchy Mode & Raw Vars & Free $m$ & Blocks & Max Dim & Phase-I $t^*$ & Status \\
+\midrule
+$\AME(8,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $97$ & $78$ & $188$ & $8$ & $-2.51\times 10^{-11}$ & Feasible \\
+$\AME(8,4)$ & $+W^{(3)}+\mathrm{scomp}$ & $97$ & $78$ & $378$ & $9$ & $-7.28\times 10^{-12}$ & Feasible \\
+$\AME(8,4)$ & $+\mathrm{PT}_{\mathrm{sq}} / \mathrm{Split\text{-}PT}$ & $97$ & $70$ & $2{,}968$ & $9$ & $-4.06\times 10^{-15}$ & Feasible \\
+$\AME(8,4)$ & $+\ell=2\; Q$ ($Q=\Gamma$ litmus) & $377$ & $166$ ($3$) & $985$ & $9$ & $-7.04\times 10^{-11}$ ($-9.11\times 10^{-13}$) & Feasible \\
+$\AME(13,4)$ & $+W^{(3)}+\mathrm{scomp}$ & $652$ & $610$ & $1{,}232$ & $14$ & $-1.09\times 10^{-10}$ & Feasible \\
+$\AME(14,4)$ & $+W^{(3)}+\mathrm{scomp}$ & $758$ & $715$ & $1{,}487$ & $15$ & $-1.91\times 10^{-10}$ & Feasible \\
+$\AME(15,4)$ & $+W^{(3)}+\mathrm{scomp}$ & $1{,}128$ & $1{,}076$ & $1{,}776$ & $16$ & $-2.58\times 10^{-10}$ & Feasible \\
+$\AME(17,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $1{,}835$ & $1{,}772$ & $1{,}230$ & $17$ & $-1.03\times 10^{-10}$ & Feasible \\
+$\AME(18,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $2{,}079$ & $2{,}015$ & $1{,}428$ & $18$ & $-3.13\times 10^{-10}$ & Feasible \\
+$\AME(19,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $2{,}875$ & $2{,}800$ & $1{,}650$ & $19$ & $-2.10\times 10^{-10}$ & Feasible \\
+$\AME(21,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $4{,}322$ & $4{,}234$ & $2{,}156$ & $21$ & $-1.98\times 10^{-10}$ & Feasible \\
+$\AME(22,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $4{,}808$ & $4{,}719$ & $2{,}443$ & $22$ & $-2.11\times 10^{-10}$ & Feasible \\
+$\AME(23,4)$ & $\mathrm{L1.5+Proj+PT3}$ & $6{,}321$ & $6{,}219$ & $2{,}756$ & $23$ & $-2.28\times 10^{-10}$ & Feasible \\
+\midrule
+$\AME(11,3)$ & $\mathrm{L1.5+Proj+PT3}$ & $1{,}398$ & $1{,}365$ & $896$ & $22$ & $-2.94\times 10^{-13}$ & Feasible \\
+$\AME(11,3)$ & $+W^{(3)}+\mathrm{coscomp}$ & $1{,}398$ & $1{,}365$ & $1{,}547$ & $22$ & $-1.14\times 10^{-12}$ & Feasible \\
+$\AME(15,3)$ & $\mathrm{L1.5+Proj+PT3}$ & $5{,}438$ & $5{,}386$ & $2{,}400$ & $30$ & $-4.79\times 10^{-10}$ & Feasible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_sdp_landscape.pdf}
+  \caption{(a)~Symmetry-reduced free dimension $m$ and PSD block count across all $12$ open $d \in \{3,4\}$ cells under $\mathrm{L1.5+Proj+PT3}$. (b)~Progressive dimension reduction of $\AME(8,4)$ across the Level-2 hierarchy: even enforcing the stabilizer litmus $Q = \Gamma$ ($m=3$) remains feasible, demonstrating that 2-point $\ell=2$ state polynomials cannot detect the stabilizer obstruction of~\cite{BallMorenoSimoens2025}.}
+  \label{fig:sdp-landscape}
+\end{figure}
+
+Tables~\ref{tab:sdp-calib}--\ref{tab:sdp-atlas} and Figure~\ref{fig:sdp-landscape} summarize the resulting atlas. Two structural conclusions follow immediately: (i)~full $d=4$ Level-2 relaxations up through $W^{(3)}$, $\mathrm{PT}_{\mathrm{sq}}$, Split-PT ($2{,}968$ blocks), and $\ell=2$ $Q$ ($985$ blocks) all remain strictly feasible on $\AME(8,4)$---even when enforcing the Clifford stabilizer identity $Q = \Gamma$ ($m=3$ variables remaining), proving rigorously that 2-point state-polynomial relaxations cannot detect the $[[8,0,5]]_4$ stabilizer obstruction of~\cite{BallMorenoSimoens2025}; and (ii)~the remaining open qutrit cells $\AME(11,3)$ and $\AME(15,3)$ likewise stay strictly feasible at $\mathrm{L1.5+Proj+PT3}$ (and $+W^{(3)}+\mathrm{coscomp}$ for $(11,3)$). Any SDP refutation of $\AME(8,4)$ or $\AME(11,3)$ must therefore incorporate genuine $4$-copy non-stabilizer moments beyond $W^{(4)}$ bipartite permutations (which are identically saturated by any pure AME state) and $\ell=2$ $Q$.
+
+\section{Variational Landscape of \texorpdfstring{$\AME(8,4)$}{AME(8,4)} and \texorpdfstring{$\AME(8,6)$}{AME(8,6)}}
+\label{sec:hessian}
+
+For $8$ parties of local dimension $d \in \{4,6\}$, let $\calB_{4,4}$ index the $35$ nonredundant balanced bipartitions $\pi = (A_\pi \mid A_\pi^c)$ containing party~$0$, and write $M_\pi(\psi) \in \C^{d^4 \times d^4}$ for the balanced reshaping of a unit vector $\ket{\psi} \in (\C^d)^{\otimes 8}$. Define the unnormalized purity defect
+\begin{equation}
+\label{eq:purity-defect}
+F(\psi) := d^4 \mathcal{L}(\psi) = d^4 \sum_{\pi \in \calB_{4,4}} \left( \Tr\!\big(\rho_{A_\pi}(\psi)^2\big) - \frac{1}{d^4} \right) \ge 0.
+\end{equation}
+
+\begin{proposition}[Non-Monomiality of $\AME(8,4)$ and $\AME(8,6)$]
+\label{prop:non-monomial}
+Neither $\AME(8,4)$ nor $\AME(8,6)$ can have minimal support $d^4$ in any local product basis. Indeed, a minimal-support $\AME(8,d)$ state yields an orthogonal array $\mathrm{OA}(d^4, 8, d, 4)$ of strength $4$ and index~$1$. For $d=4$, Bush's bound~\cite{Bush1952} restricts $n \le d + t - 1 = 7 < 8$; for $d=6$, fixing four coordinates yields an array $\mathrm{OA}(36, 4, 6, 2)$ (two mutually orthogonal Latin squares of order~$6$), contradicting Tarry's theorem~\cite{Tarry1900}.
+\end{proposition}
+
+To investigate non-stabilizer candidates for $\AME(8,4)$ below the $68/70$ stabilizer/RL ceiling~\cite{Gupta2026} (corresponding to $1$ failing bipartition pair of Schmidt rank $16$, defect $\mathcal{L} = 15/256$, or Schmidt rank $64$, defect $\mathcal{L} = 3/256$), we characterize the local curvature at cut-projector states (proved in Appendix~\ref{app:hessian}).
+
+\begin{theorem}[Exact Riemannian Hessian at Cut-Projector and Binary Stabilizer States]
+\label{thm:hessian}
+Let $\ket{\psi_0} \in (\C^4)^{\otimes 8}$ be any state whose balanced reductions $\rho_\pi = \frac{1}{r_\pi}\Pi_\pi$ are proportional to orthogonal projectors of rank $r_\pi \in \{1,\dots,256\}$ on all $35$ cuts $\pi \in \calB_{4,4}$. Write $M_\pi(\psi_0) = r_\pi^{-1/2} U_\pi$ on $\mathrm{im}(\Pi_\pi) \otimes \mathrm{im}(\Pi_{\pi^c})$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item $\ket{\psi_0}$ is an exact critical point on the unit sphere ($P_{\psi_0^\perp} \nabla F(\psi_0) = 0$).
+\item Along any unit tangent vector $\ket{\delta} \in T_{\psi_0} S^{2\cdot 4^8 - 1}$ with $256 \times 256$ block decomposition $M_\pi(\delta) = \bigl(\begin{smallmatrix} dM_{00,\pi} & dM_{01,\pi} \\ dM_{10,\pi} & dM_{11,\pi}\end{smallmatrix}\bigr)$ relative to $\Pi_\pi \oplus \Pi_\pi^\perp$ and $\Pi_{\pi^c} \oplus \Pi_{\pi^c}^\perp$, and $Z_\pi := U_\pi^\dagger dM_{00,\pi}$, the exact Riemannian Hessian quadratic form of $F = 256\mathcal{L}$ is
+\begin{equation}
+\label{eq:hessian-exact}
+\mathrm{Hess}_{S}\, F(\psi_0)(\delta, \delta) = \sum_{\pi \in \calB_{4,4}} \frac{1024}{r_\pi}\left( \frac{1}{2}\|Z_\pi + Z_\pi^\dagger\|_F^2 - \|dM_{11,\pi}\|_F^2 \right).
+\end{equation}
+\item When $\ket{\psi_0}$ is a $16$-qubit binary stabilizer state ($r_\pi \mid 256$), $\mathrm{Hess}_S F(\psi_0)$ block-diagonalizes in the Pauli syndrome basis $\{i^\nu E_a\ket{\psi_0}\}$ with eigenvalues quantized to integer multiples of $8$. In particular, the binary stabilizer configurations at $F = 7$ ($\lambda_{\min} = 0$, $\lambda_{\mathrm{next}} = +8$, $\lambda_{\max} = 336$) and on the snapped $F = 3$ binary stabilizer state ($34/35$ passing cuts, $1$ cut of rank $64$; $\lambda_{\min} = 0$, $\lambda_{\max} = 304$, with all nonzero eigenvalues in $8\Z_{>0}$) are strict local minima ($\lambda_{\min} = 0$ on local $\mathrm{SU}(4)^{\otimes 8}$ gauge directions, zero negative eigenvalues).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:hessian} explains why local continuous optimization seeded from stabilizer states snaps back to the $3/256$ binary stabilizer basin even under minimax ($L_2$-purity) excursions. Large-scale Riemannian L-BFGS explorations completely outside the stabilizer basin (Haar-random $\C^{65536}$, $\Z_8$-cyclic $8{,}230$-variable, $D_8$-invariant $4{,}435$-variable, asymmetric $\mathrm{CCZ}$, and $r$-sparse initializations) converge to a universal continuous glassy floor $\mathcal{L} \approx 7.225\times 10^{-2}$ (worst single-cut defect $4.563\times 10^{-2}$), and pure-phase optimization converges to $8.34\times 10^{-2}$, leaving $\AME(8,4)$ unresolved. Parallel continuous searches on $\AME(8,6)$ over real orthogonal $O(1296)$ ($1.474\times 10^{-2}$) and $Q_3$ perfect-tensor networks ($10{,}368$ parameters, $3.893\times 10^{-2}$) likewise did not reach zero defect.
+
+\section{Overview of Exhaustive Exclusions and Open Directions}
+\label{sec:exclusions}
+
+Across open prime-power and binary-paired cells, we conducted exhaustive searches over structured symmetry and algebraic manifolds using exact finite-field elimination (zero floating-point tolerances). Table~\ref{tab:exclusions-summary} summarizes the main verified negative classifications (complete parameter counts and best-near-miss profiles are cataloged in Appendix~\ref{app:exclusions}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Selected verified exhaustive and algebraic exclusions across open Huber--Wyderka cells (full itemized catalog in Appendix~\ref{app:exclusions}). Zero solutions exist in any listed family.}
+\label{tab:exclusions-summary}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+Cell $(n,D)$ & Exhausted / Closed Families & Canonical Size / Mechanism & Best Defect \\
+\midrule
+$\AME(16,8)$ & Pure GRS $[16,8,9]_{64}$ & Lagrange residue (Thm.~\ref{thm:grs-boundary}) & Algebraic no-go \\
+ & Extended constacyclic $[15,7]_{64}$ & Self-reciprocal deg $\implies \min\deg g = 9 > 8$ & Algebraic no-go \\
+ & Bordered $1+7$ $\Z_7$ \& $2+(7\times 2)$ & $13{,}502{,}538$ kernels over $\F_{64}$ & Exhausted \\
+ & All $5$ order-$8$ group-circulants & $\Z_8, \Z_2^3, \Z_4\times\Z_2, D_4, Q_8$ ($\le 1.84\text{M}$) & Exhausted ($7/832$) \\
+ & $1+(5\times 3)$ $\Z_5$ quasi-cyclic & $4{,}029{,}480$ canonical ($1{,}287$ orbits) & Exhausted ($7/1287$) \\
+ & $\Z_2^2(2\times 2)\cap \Sp(8,\F_8)$ & $26{,}817{,}832$ canonical ($946$ orbits) & Exhausted ($10/946$) \\
+ & Order-$16$ $Q_{16}, M_{16}$ $\F_8$-graphs & $2{,}396{,}745$ / $19{,}173{,}961$ canonical & Exhausted ($8/437$) \\
+\midrule
+$\AME(18,8)$ & $\Z_9$ \& $\Z_3^2$ circulants over $\F_{64}$ & $43{,}046{,}721$ each ($9^8$) & Exhausted \\
+ & All $\mu_9$ constacyclic $[I_9\mid M_\lambda]$ & $\lambda = \zeta_3,\zeta_3^2$ ($15.0\text{M}$) \& $\zeta_9$ ($1.657\text{M}$) & Exhausted ($15/2703$) \\
+ & Extended $[17,8]_{64}$ \& $1+\Z_{17}$ $\F_8$-graph & $36$ codes; $299{,}669$ canonical graphs & Exhausted (max prefix $123/1430$) \\
+ & Anti-linear $Q A Q = \bar{A}$ ($r=1,3$ fixed pts) & Forced $r\times r$ minor zeros in char $2$ & Algebraic no-go \\
+\midrule
+$\AME(16,5)$ & All order-$8$ abelian/non-abelian & $\Z_8, \Z_4\times\Z_2, \Z_2^3, D_4, Q_8$, $\mu_6$ constacyclic & Exhausted \\
+ & $1+7$ $\Z_7$ \& order-$16$ groups & $301{,}644$; $Q_{16}, M_{16}, Q_8\times\Z_2, \Z_4^2, SD_{16}$ ($\le 4.88\text{M}$) & Exhausted ($19/437$) \\
+ & All $120$ $\SL(2,5)$ Bell proj.\ of $\AME(18,5)$ & All $153 \times 120 = 18{,}360$ projections ($\det=-1$) & Exhausted ($0$ hits) \\
+\midrule
+$\AME(16,7)$ & All order-$8$ & $\Z_8, \Z_4\times\Z_2, \Z_2^3, D_4, Q_8$ ($\le 2.10\text{M}$) & Exhausted \\
+ & $1+7$ $\Z_7$, $\Z_5$ quasi-cyclic, order-$16$ & $705{,}894$; $1{,}154{,}400$; $Q_{16}, M_{16}, \Z_4^2, Q_8\times\Z_2$ ($\le 13.45\text{M}$) & Exhausted ($9/437$) \\
+ & All $336$ $\SL(2,7)$ Bell proj.\ of $\AME(18,7)$ & All $153 \times 336 = 51{,}408$ projections ($\det=-1$) & Exhausted ($0$ hits) \\
+\midrule
+$\AME(15,5)$ & Repeated-root $[15,7]_{25}$ \& $1+D_7$ $\F_5$-graph & Algebraic no-go; $4{,}882{,}812$ canonical tuples & Exhausted ($9/478$) \\
+$\AME(13,4)$ & $1+D_6$, $\Z_{13}(2\times 2)$, $26$-q $1+\{\Z_{12}, \mathrm{Dic}_3, A_4\}$ & $1.27\text{M}$ ($\F_4$); $12.58\text{M}$; $8.39\text{M}$--$33.55\text{M}$ & Exhausted ($2/132$ best) \\
+$\AME(14,4)$ & $[13,6]_{16}$, $\Z_7$, $D_7$, $1+6\;\Z_6$, $2$-twist TGRS, $28$-q $1+\Z_{13}$ & Thm.~\ref{thm:constacyclic}; $524\text{k}$; $2.88\text{k}$; $120$ sets; $16.78\text{M}$ & Exhausted ($21/132$) \\
+$\AME(19,7/8/9)$ & $\Z_{19}$ circulants, $\Z_{19}\rtimes H_6$, $\Z_{19}\rtimes\Z_3$ ($q=7$) & $747\text{k}$, $710\text{k}$, $2.69\text{M}$ canonical $\F_q$-graphs & Exhausted \\
+$\AME(21,9)$ & Repeated-root $[21,10]_{81}$ \& $\Z_{21}\rtimes\Z_3$ & Dual $\wt(h^*)=8 < 11$ & Algebraic no-go \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Open Directions.}
+Three sharply delineated frontiers emerge directly from our theorems and computational atlas:
+(1)~For $\AME(16,8)$, Theorem~\ref{thm:entropy} identifies $\mathrm{Sym}\text{-}U(8,\F_{64})$ ($A=A^{\mathrm{T}}$, $\mathrm{NET}_{\mathrm{proj}} = +1.76\text{ bits}$) and $\Sp(8,\F_8)$ (via non-pair-row or multi-pair algebraic structure beyond Depth-2) as the sole open even-$n$ manifolds with positive projective entropy.
+(2)~For $\AME(13,10)$ and $\AME(10,6)$, Theorems~\ref{thm:cyclotomic-parity} and~\ref{thm:weight4-bilinear} prove that escaping bilinear kernel obstructions requires either nonlinear couplings $y^{\mathrm{T}}\phi(x)$ or active degree-3 Boolean indicators (or cut-partitioned branch decompositions).
+(3)~For $\AME(8,4)$ and $\AME(11,3)$, Theorem~\ref{thm:hessian} and Table~\ref{tab:sdp-atlas} show that neither local stabilizer perturbations nor Level-2/2-point state polynomials resolve existence; decisive SDP progress will require genuinely $4$-copy non-stabilizer moments beyond $S_4$ permutations and $\ell=2$ $Q$.
+
+\section*{Acknowledgments}
+The author thanks the maintainers of the online AME state and quantum code tables~\cite{HuberWyderkaTable,GrasslCodeTables} for curating open parameter-level benchmarks.
+
+\section*{Code and Data Availability}
+All verified state certificates, exact rational SDP dual certificates, numerical verification benchmarks, and the standalone Lean~4.16.0 formalization archive are publicly archived at \url{https://github.com/Mehardeep-Singh-GG/quantum-code-records}.
+
+\appendix
+
+\section{Finite-Field Conventions, Proofs of Algebraic Theorems, and Explicit Witnesses}
+\label{app:algebraic}
+
+\subsection{Arithmetic and Trace Tables of \texorpdfstring{$\F_8 = \F_2[\alpha]/(\alpha^3+\alpha+1)$}{F8 = F2[alpha]/(alpha\textasciicircum 3+alpha+1)}}
+Every element $u \in \F_8$ is represented as $a_0 + a_1 \alpha + a_2 \alpha^2$ ($a_r \in \{0,1\}$) and indexed by the integer $a_0 + 2a_1 + 4a_2 \in \{0,\dots,7\}$. Addition is coordinatewise XOR over $\F_2$; multiplication modulo $\alpha^3 + \alpha + 1 = 0$ and absolute trace $\Tr_{\F_8/\F_2}(u) = u + u^2 + u^4$ are recorded in Table~\ref{tab:f8-tables}. Because the trace pairing matrix~\eqref{eq:f8-trace-matrix} has determinant~$1$ over $\F_2$, an $\F_8$-graph state $\ket{\psi_\Gamma}$ on $n$ parties maps isometrically to a $3n$-qubit binary graph state via the $3 \times 3$ block substitution $\Gamma_{ij} \mapsto (\Tr_{\F_8/\F_2}(\Gamma_{ij} \alpha^r \alpha^s))_{0\le r,s \le 2}$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Exact $\F_8 = \F_2[\alpha]/(\alpha^3+\alpha+1)$ multiplication, multiplicative inverse, and trace tables in the integer encoding $a_0 + 2a_1 + 4a_2$.}
+\label{tab:f8-tables}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+\toprule
+$u \cdot v$ & $0$ & $1$ & $2$ ($\alpha$) & $3$ ($\alpha^3$) & $4$ ($\alpha^2$) & $5$ ($\alpha^6$) & $6$ ($\alpha^4$) & $7$ ($\alpha^5$) & $u^{-1}$ & $\Tr(u)$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $1$ & $1$ \\
+$2$ & $0$ & $2$ & $4$ & $6$ & $3$ & $1$ & $7$ & $5$ & $5$ & $0$ \\
+$3$ & $0$ & $3$ & $6$ & $5$ & $7$ & $4$ & $1$ & $2$ & $6$ & $1$ \\
+$4$ & $0$ & $4$ & $3$ & $7$ & $6$ & $2$ & $5$ & $1$ & $7$ & $0$ \\
+$5$ & $0$ & $5$ & $1$ & $4$ & $2$ & $7$ & $3$ & $6$ & $2$ & $1$ \\
+$6$ & $0$ & $6$ & $7$ & $1$ & $5$ & $3$ & $2$ & $4$ & $3$ & $0$ \\
+$7$ & $0$ & $7$ & $5$ & $2$ & $1$ & $6$ & $4$ & $3$ & $4$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:artin-schreier} (Artin--Schreier Obstruction)}
+\begin{proof}
+Because $U = v^2 + v$ satisfies $v^2 = v + U$, replacing $v^2$ recursively in any $f \in \F_{q^2}[v]$ yields a unique representation $f(v) = P(U) + v Q(U)$ with $\deg P \le \lfloor \deg f/2\rfloor$ and $\deg Q \le \lfloor (\deg f - 1)/2\rfloor$. Let $v = \theta + c$ ($c \in \F_q$), so $\bar{v} = \theta^q + c = \theta + 1 + c = v + 1$ and $U_0 := v(v+1) = v\bar{v} = \Norm(v) \in \F_q$. Expanding in characteristic~$2$ (where $2 = 0$ and $\overline{U_0} = U_0$):
+\begin{align*}
+\Norm\big(f(v)\big) + \Norm\big(f(v+1)\big)
+&= \big(P(U_0) + v Q(U_0)\big)\big(\overline{P}(U_0) + (v+1)\overline{Q}(U_0)\big) \\
+&\quad + \big(P(U_0) + (v+1)Q(U_0)\big)\big(\overline{P}(U_0) + v\overline{Q}(U_0)\big) \\
+&= 2 P(U_0)\overline{P}(U_0) + 2 U_0 Q(U_0)\overline{Q}(U_0) \\
+&\quad + \big((v+1)+v\big)\big(P(U_0)\overline{Q}(U_0) + \overline{P}(U_0)Q(U_0)\big) \\
+&= P(U_0)\overline{Q}(U_0) + \overline{P}(U_0)Q(U_0) = \Tr_{\F_{q^2}/\F_q}\!\big(P(U_0)\overline{Q}(U_0)\big).
+\end{align*}
+If $f \in \F_q[v]$, then $\overline{P} = P$ and $\overline{Q} = Q$, so $P\overline{Q} + \overline{P}Q = 2PQ = 0$ identically; the same vanishing occurs whenever $P = \lambda Q$ for any $\lambda \in \F_q$. Thus a norm-balanced functional $a \varphi(v) + b \varphi(v+1)$ ($\Norm(a) = \Norm(b)$) imposes no root-counting obstruction on $f \in \F_q[v]$. Moreover, for row scaling $\theta x \mapsto \bar{\theta} x = (\theta + 1)x = \theta x + x$, the additive shift $x$ depends on the row label, whereas in odd characteristic $(-\theta x)^2 = (\theta x)^2$ preserves $U = v^2$ uniformly across all $x \in \F_q^\times$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:frobenius-cayley} (Frobenius DFT and \texorpdfstring{$\omega$}{omega}-Twisted Cayley)}
+\begin{proof}
+(1)~For $\chi \in \hat{H}$ and $(v_\chi)_y = \chi(y)$, $(B v_\chi)_x = \sum_{y \in H} a(y-x)\chi(y) = \chi(x)\sum_{h \in H} a(h)\chi(h) = \hat{a}(\chi)\chi(x)$. For $\bar{B}^{\mathrm{T}}$, setting $h = y - z$ gives
+\[
+(\bar{B}^{\mathrm{T}} v_\chi)_y = \sum_{z \in H} \overline{a(y-z)}\chi(z) = \chi(y)\sum_{h \in H} \overline{a(h)}\chi(-h) = \chi(y)\, \overline{\sum_{h \in H} a(h)\overline{\chi(-h)}} = \overline{\hat{a}(\sigma(\chi))}\,\chi(y),
+\]
+where $\sigma(\chi)(h) = \overline{\chi(-h)} = \chi(h)^{-q}$. Because $\exp(H) \mid (q^2-1)$, $q^2 \equiv 1 \pmod{\exp(H)}$ and $\sigma^2(\chi) = \chi$. Hence $B\bar{B}^{\mathrm{T}} = -I_m$ iff $\hat{a}(\chi)\overline{\hat{a}(\sigma(\chi))} = -1$ for all $\chi \in \hat{H}$.
+
+(2)~In characteristic~$2$, $\bar{S}^{\mathrm{T}} = S$ and $\overline{\omega I_k + S}^{\mathrm{T}} = \bar{\omega}I_k + S$. Since $(\bar{\omega}I_k + S)$ and $(\omega I_k + S)^{-1}$ commute,
+\[
+A \bar{A}^{\mathrm{T}} = u\bar{u}\, (\bar{\omega}I_k + S)(\omega I_k + S)^{-1}(\omega I_k + S)(\bar{\omega}I_k + S)^{-1} = \Norm(u) I_k = I_k.
+\]
+Conversely, any $A \in U(k,\F_{q^2})$ has at most $k \le q < q+1 = |\mu_{q+1}|$ eigenvalues in $\mu_{q+1}$, so there exists $u \in \mu_{q+1}$ with $\det(I_k + u^{-1}A) \neq 0$. Setting $S := (I_k + u^{-1}A)^{-1}(\omega u^{-1}A + \bar{\omega}I_k)$ yields $\bar{S}^{\mathrm{T}} = S$ via $(u^{-1}A)^{-1} = \overline{u^{-1}A}^{\mathrm{T}}$ and recovers $A = u(\bar{\omega}I_k + S)(\omega I_k + S)^{-1}$.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:grs-boundary}, \ref{thm:constacyclic}, \ref{thm:entropy}, \ref{thm:c1}, and \ref{thm:deep-hole}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grs-boundary} (Lagrange-Residue Formulation)]
+For $\infty \notin S$ ($|S| = 2q$, $P_S(x) = \prod_{\alpha \in S}(x-\alpha)$), the conditions $\sum_{\alpha \in S} \lambda_\alpha \alpha^a = 0$ ($0 \le a \le q-1$) hold by Lagrange interpolation if and only if $\lambda_\alpha = g(\alpha)/P_S'(\alpha)$ for a nonzero polynomial $g \in \F_{q^2}[x]$ of degree $d_g \le q-1$. Evaluating the Hermitian pairing at $b = 1$ and $a = q - 1 - d_g \in \{0,\dots,q-1\}$ gives $\sum_{\alpha \in S} \lambda_\alpha \alpha^{q+a} = [x^{2q-1}]\big(g(x) x^{2q-1-d_g}\big) = \mathrm{lc}(g) \neq 0$, because $\deg(g(x) x^{2q-1-d_g}) = 2q - 1 < 2q$ undergoes zero reduction modulo $P_S(x)$. When $\infty \in S$, the base-$q$ Vandermonde argument in Section~\ref{sec:algebraic} directly forces $\lambda_\alpha = 0$ on $S \setminus \{\infty\}$ whenever $q^2 - 2 \ge 2q - 2$ (all $q \ge 2$, and in fact all $q \ge 3$ satisfy $q^2 - 2 > 2q - 2$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constacyclic} (Constacyclic Obstructions)]
+(1)~Write $x^m - \lambda = \prod_i f_i(x)$ over $\F_{q^2}$ ($\lambda \in \mu_{q+1}$). The Hermitian dual of $f_i(x)$ has roots $\beta^{-q}$ where $f_i(\beta) = 0$. Since $\beta^{q^2 m} = \lambda^{q^2} = \lambda = \beta^m$, Frobenius sends $\beta \mapsto \beta^{q^2}$ while Hermitian duality sends $\beta \mapsto \beta^{-q}$. Whenever $-q \in \langle q^2 \rangle \pmod m$, every Frobenius orbit of $m$-th roots (and hence every irreducible factor over $\F_{q^2}$) is invariant under $\beta \mapsto \beta^{-q}$, forcing $e_i^* = e_i$ on every primitive idempotent and forbidding $\calC \subset \calC^{\perp_H}$. Checking $-4 \equiv 9 \equiv 16^2 \pmod{13}$, $-8 \equiv 11 \equiv 64^2 \pmod{19}$, and $-11 \equiv 12 \equiv 121^6 \pmod{23}$ proves all three cases.
+
+(2)~For $m=15, q=8$, every $\lambda \in \mu_9$ yields a factorization $x^{15}+\lambda = (x^3 + \lambda_0)(x^{12} + \lambda_0 x^9 + \dots)$ with $\lambda_0 = \lambda^{1/5} \in \mu_9$. If $\lambda_0 \in \mu_3 \subset (\F_{64}^\times)^3$, then $x^3 + \lambda_0$ splits into three linear factors over $\F_{64}$ whose roots $u \in \mu_9$ satisfy $u^{-8} = u^{-9} u = u$ (self-reciprocal degree sum $3$); if $\lambda_0 \in \mu_9 \setminus \mu_3$, then $x^3 + \lambda_0$ is irreducible over $\F_{64}$ with primitive roots of order $27$, and $64^2 \equiv 19 \equiv -8 \pmod{27}$ keeps this cubic self-reciprocal (degree~$3$). Meanwhile, the remaining degree-$12$ factor pairs conjugate ideals of degree sum $6$, forcing $\min\deg g = 3 + 6 = 9 > 8$.
+
+(3)~For $[15,7]_{25}$, $\lambda \in \mu_6$ has order dividing $6$: if $\lambda$ has order $3$ or $6$, $x^{15}-\lambda = (x^3 - \lambda^{1/5})^5$ has irreducible cubics so $3 \mid (15-7)=8$ fails; if $\lambda = \pm 1$, $x^3 \mp 1$ splits into three linear Hermitian self-dual factors of multiplicity $5$, forcing $a_i + a_i \ge 5 \implies a_i \ge 3$ on each factor and $\deg g = \sum_{i=1}^3 a_i \ge 9 > 8$. For $[21,10]_{81}$, $\gcd(21,10)=1$ makes every $\lambda$-constacyclic code monomially isometric to cyclic ($\lambda=1$), where the four self-orthogonal ideals over $\F_{81}$ all have dual generator minimum weight $\wt(h^*) = 8 < 11$ (checked explicitly across all four ideals).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy} (Entropy Transition and Projective Accounting)]
+(1)~Over $\F_q$, a uniformly random $r \times c$ matrix ($r \le c$) has full rank $r$ with probability $P_q(r,c) = \prod_{j=c-r+1}^c (1-q^{-j})$. For $n=2k+1$, $(r,c)=(k,k+1)$ gives $P_q(k,k+1) = \prod_{j=2}^{k+1}(1-q^{-j}) = 1 - q^{-2} - O(q^{-3})$, whereas for $n=2k$, $(r,c)=(k,k)$ gives $P_q(k,k) = \prod_{j=1}^k(1-q^{-j}) = 1 - q^{-1} - O(q^{-2})$. Multiplying $P_q(r,c)$ across the $\binom{n}{k}$ (odd $n$) or $\frac{1}{2}\binom{2k}{k}$ (even $n$) cuts against the $\binom{n}{2}\log_{10} q$ parameter bits yields $\log_{10}\mathbb{E}$ values: $+44.57$ for $\AME(15,8)$, $-16.75$ for $\AME(13,4)$, $-68.73$ for $\AME(15,5)$, and $-67.03$ for unstructured $\AME(17,8)$ (rising to $+0.66$ raw, or $-0.18$ after $\F_8^\times$-normalization, in the $\Z_{17}\rtimes C_4$ quotient), versus $-223.31$ ($\AME(14,4)$), $-315.06$ ($\AME(16,8)$), $-396.53$ ($\AME(16,7)$), $-681.86$ ($\AME(16,5)$), and $-1461.46$ ($\AME(18,8)$).
+
+(2)~For any $A \in U(k,\F_{q^2})$, Jacobi's identity links $\det A[R,C]$ and $\det A[R^c,C^c]$ up to $\det(A) \in \mu_{q+1}$, reducing the $\binom{2k}{k}-1$ non-trivial square minors to $\frac{1}{2}(\binom{2k}{k}-2)$ independent projective pairs (plus $\det A$). Modding out diagonal $\mu_{q+1}^{2k-1}$ phases gives $\log_2(|U(8,\F_{64})|/\mu_9^{15}) = 144.60\text{ bits}$ against $6{,}434$ projective minor penalties totaling $146.18\text{ bits}$ ($\mathrm{NET}_{\mathrm{proj}} = -1.58\text{ bits}$). Restricting to $\Sp(8,\F_8)$ ($Q_8 A Q_8 = \bar{A}$, $34$ $\F_8$-real + $3{,}264$ complex conjugate minor orbits) gives $82.62 - 80.71 = +1.91\text{ bits}$; restricting to $\mathrm{Sym}\text{-}U(8,\F_{64})$ ($A=A^{\mathrm{T}}$, $35$ real + $3{,}263$ symmetric minor orbits) gives $82.64 - 80.88 = +1.76\text{ bits}$; all larger open even-$n \le 24$ ($D \le 11$) cells have $\mathrm{NET}_{\mathrm{proj}} \le -56.6\text{ bits}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c1} (Hyperbolic Additive-Cauchy $C_1$ Embedding)]
+(1)~Since $\theta \in \F_{64} \setminus \F_8$ and $x_i, x_j \in \F_8$, the sets $\{x_i + \theta\}_{i=0}^7$ and $\{y_j\}_{j=0}^7$ are disjoint in $\F_{64}$. Hence $(C_1)_{ij} = ((x_i+\theta)-y_j)^{-1}$ (recall $-1=+1$ in char~$2$) is an $8 \times 8$ Cauchy matrix, so every square minor is nonzero ($12{,}869/12{,}869$). Because $\overline{x_i} = x_i$ and $\bar{\theta} = \theta+1$, $\overline{(C_1)_{zj}} = (x_z + x_j + \theta + 1)^{-1} = (C_1)_{z', j}$ where $x_{z'} = x_z + 1$, proving $Q_8 C_1 = \overline{C_1}$, $C_1 Q_8 = \overline{C_1}$, and $Q_8 C_1 Q_8 = C_1$. For $u \in \F_{64} \setminus \F_8$, logarithmic differentiation of $\prod_{y \in \F_8}(u+y) = u^8 + u$ gives $\sum_{y \in \F_8}(u+y)^{-1} = (u^8+u)^{-1}$. Taking $u = x_i + \theta$ gives $u^8+u = \bar{\theta}+\theta = 1$, so for $z = i'$ ($x_z = x_i + 1$) we obtain $(C_1 \overline{C_1}^{\mathrm{T}})_{i, i'} = \sum_{y \in \F_8} (x_i+y+\theta)^{-2} = \big(\sum_y (x_i+y+\theta)^{-1}\big)^2 = 1$. For $z \neq i'$, $a := x_i+\theta \neq b := x_z + \theta + 1$, and partial fractions gives
+\[
+(C_1 \overline{C_1}^{\mathrm{T}})_{i,z} = \frac{1}{a+b}\sum_{y\in\F_8}\left(\frac{1}{y+a} + \frac{1}{y+b}\right) = \frac{1}{a+b}(1+1) = 0,
+\]
+proving $C_1 \overline{C_1}^{\mathrm{T}} = Q_8$.
+
+(2)~Each $L_r = \bigl(\begin{smallmatrix}a_r & b_r \\ \bar{a}_r & \bar{b}_r\end{smallmatrix}\bigr)$ satisfies $P_2 L_r = \overline{L_r}$ and $(L_r P_2 \overline{L_r}^{\mathrm{T}})_{0,0} = (L_r P_2 \overline{L_r}^{\mathrm{T}})_{1,1} = \Tr_{\F_{64}/\F_8}(a_r\bar{b}_r) = 1$, $(L_r P_2 \overline{L_r}^{\mathrm{T}})_{0,1} = a_r b_r + b_r a_r = 0$, so $L Q_8 \bar{L}^{\mathrm{T}} = I_8$ and $Q_8 L = \bar{L}$. Each $R_r = \bigl(\begin{smallmatrix}u_r & v_r \\ \bar{v}_r & \bar{u}_r\end{smallmatrix}\bigr)$ satisfies $R_r \overline{R_r}^{\mathrm{T}} = I_2$ and $R_r P_2 = P_2 \overline{R_r}$. Setting $A = L C_1 R$ yields $A\bar{A}^{\mathrm{T}} = L C_1 (R\bar{R}^{\mathrm{T}}) \overline{C_1}^{\mathrm{T}} \bar{L}^{\mathrm{T}} = L Q_8 \bar{L}^{\mathrm{T}} = I_8$ and $Q_8 A Q_8 = (Q_8 L) C_1 (R Q_8) = \bar{L} (C_1 Q_8) \bar{R} = \bar{L}\overline{C_1}\bar{R} = \bar{A}$. Moreover, any of the $34$ $Q_8$-invariant ($\F_8$-real) minor patterns $(R_{\mathrm{idx}}, C_{\mathrm{idx}})$ decomposes as a union of $(x, x+1)$ blocks, so $\det A[R_{\mathrm{idx}}, C_{\mathrm{idx}}] = \big(\prod_r \det L_r\big)\det C_1[R_{\mathrm{idx}}, C_{\mathrm{idx}}]\big(\prod_s \det R_s\big) \neq 0$ identically because $\det L_r = \Tr(a_r\bar{b}_r) = 1$, $\det R_s = \Norm(u_s)+\Norm(v_s) = 1$, and $C_1$ is superregular.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deep-hole} (Deep-Hole Lifting Equivalence)]
+Let $\calC_{2k} \subset \F_{q^2}^{2k}$ be a Hermitian self-dual $[2k,k,k+1]_{q^2}$ code with systematic generator $G = [I_k \mid A]$. Appending a $(2k+1)$-th party with arbitrary $\F_q$-symplectic coupling $w = (w_X, w_Z) \in \F_{q^2}^{2k}$ (including \texttt{1+2k} bordered graph columns $b \in \F_q^{2k}$) lifts the state to a stabilizer $\AME(2k+1,q)$ state if and only if the dual of the extended stabilizer group contains no nonzero vector of symplectic weight $\le k$ (equivalently, extending the $k\times 2k$ generator $G$ of $\calC_{2k}^\perp = \calC_{2k}$ by a syndrome column $s \in \F_{q^2}^k$ yields a $[2k+1,k,k+2]_{q^2}$ classical MDS code, so that every $k$ columns of $[G \mid s]$ are linearly independent and the corresponding vector $w$ has distance $\ge k$ from $\calC_{2k}$, i.e., a deep hole). Exhaustive incremental-minor backtracking over $s \in \F_{q^2}^k$ yields $0$ solutions in $85$ search nodes ($\AME(14,5)$), $22$ nodes ($\AME(18,5)$), $1{,}211$ nodes ($\AME(18,7)$), $105{,}159$ nodes ($\AME(18,9)$), $553$ nodes ($\AME(10,5)$), and exhaustive verification for $\AME(10,4)$.
+\end{proof}
+
+\section{Mixed-Phase Proofs and Explicit Reference Matrices}
+\label{app:mixed}
+
+\subsection{Proofs of Theorems~\ref{thm:quad-even-nogo}, \ref{thm:cyclotomic-parity}, and \ref{thm:weight4-bilinear}}
+\begin{proof}[Proof of Theorem~\ref{thm:quad-even-nogo}]
+Let $N = 2k \ge 8$. On every balanced cut $(A,T)$ ($|A|=|T|=k$), Proposition~2 of~\cite{Pandya2026b} requires every square block $C_{TA} \in \F_q^{k \times k}$ to be invertible. Thus $C_{TA}\delta = -B_{AT}^{\mathrm{T}}\beta$ is soluble for \emph{every} nonzero $\beta \in \{0,\pm 1\}^A$. Restricting to binary vectors $\beta = \eta \in \{0,1\}^k \setminus \{0\}$ gives $|\beta| = \eta$. If $\eta \in \ker_{\F_2}(G_{TA})$, then $\sigma = G_{TA}\eta = 0$, so every factor in $\prod_{j \in T}(1 + (-1)^0 \chi(c_j))$ is nonzero (since $\chi(c_j)$ is an odd-order root of unity and cannot equal $-1$), violating cancellation. Hence $\ker_{\F_2}(G_{TA}) = \{0\}$ for all $\binom{2k}{k}$ balanced cuts, making $\ket{G}$ an $\AME(2k,2)$ qubit state, impossible for all even $2k \ge 8$~\cite{Scott2004,Huber2017}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclotomic-parity}]
+Fix a cut $(A,T)$ ($|T|=m$) and a soluble pair $(x_A, x'_A)$ with $q$-ary phase vector $c \in (\F_q^\times)^m$. Let $S(x_A, x'_A) := \sum_{x_T \in \F_2^T} (-1)^{f(x_A,x_T)\oplus f(x'_A,x_T)}\omega_q^{c^{\mathrm{T}} x_T} = \sum_{r=0}^{q-1} N_r \omega_q^r$, where $N_r := \sum_{c^{\mathrm{T}} x_T \equiv r \pmod q} (-1)^{f(x_A,x_T)\oplus f(x'_A,x_T)} \in \Z$. Reducing each term modulo~$2$, $(-1)^\alpha \equiv 1 \pmod 2$ regardless of the algebraic degree of $f$, so
+\[
+P_c(z) := \sum_{r=0}^{q-1} (N_r \bmod 2) z^r \equiv \sum_{x_T \in \F_2^T} z^{c^{\mathrm{T}} x_T \bmod q} = \prod_{j=1}^m (1 + z^{c_j}) \pmod{2,\, z^q - 1}.
+\]
+Because $S(x_A,x'_A) = 0$ requires $N_0 = N_1 = \dots = N_{q-1}$ (since $\Phi_q(z) = 1+z+\dots+z^{q-1}$ is the minimal polynomial of $\omega_q$ over $\Q$), vanishing forces $P_c(z) \in \{0, \Phi_q(z)\}$ in $\F_2[z]/(z^q-1)$, i.e., $\Phi_q(z) \mid P_c(z)$ in $\F_2[z]$. However, when $\mathrm{ord}_q(2) = q-1$, $\Phi_q(z)$ is irreducible over $\F_2$ of degree $q-1$, whereas each factor $1+z^{c_j}$ ($c_j \in \F_q^\times$) satisfies $\gcd(1+z^{c_j}, \Phi_q(z)) = 1$ (as $z^{c_j}-1$ shares only root $1$ with $z^q-1$). Thus $\Phi_q(z) \nmid P_c(z)$, proving $S(x_A,x'_A) \neq 0$ for all $2^{2^N}$ Boolean functions $f$. Consequences (1) and (2) follow immediately since $C_{TA}$ is square invertible for even $N=2k$ (so every $\beta \in \F_3^k\setminus\{0\}$ is soluble with $c = M_{TA}\beta$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weight4-bilinear}]
+For $\eta \in \ker_{\F_2}(G_{TA})\setminus\{0\}$ with $I = \supp(\eta)$ and $u = B_{AT} v_{TA}$, $\sigma = G_{TA}\eta = 0$ forbids binary cancellation, requiring $u_I^{\mathrm{T}} \beta_I = v_{TA}^{\mathrm{T}} B_{AT}^{\mathrm{T}}\beta \not\equiv 0 \pmod 5$ for all $2^{|I|-1}$ sign assignments $\beta_I \in \{\pm 1\}^I$. Writing $u^{\neq 0} = (u_{i_1},\dots,u_{i_m})$ ($u_{i_r} \in \F_5^\times$), the sumset $\sum_{r=1}^m \{\pm u_{i_r}\} \subseteq \F_5$ has size $\ge \min(5, m+1)$ by the Cauchy--Davenport theorem. Direct enumeration over $\F_5$ confirms: $m=0$ fails; $m=1$ always avoids $0$; $m=2$ avoids $0$ iff $\{u_{i_1},u_{i_2}\}$ has one element in $\{\pm 1\}$ and one in $\{\pm 2\}$; $m=3$ avoids $0$ iff all three lie in the same coset ($\{\pm 1\}$ or $\{\pm 2\}$); and for $m \ge 4$, $\min(5, m+1) = 5$ forces $0 \in \sum_{r=1}^m \{\pm u_{i_r}\}$ unconditionally (because $\{\pm 1\} + \{\pm 1\} = \{0, \pm 2\}$, $\{\pm 1\} + \{\pm 1\} + \{\pm 1\} = \{\pm 1, \pm 3\} = \F_5\setminus\{0\}$, and adding any fourth nonzero element covers $0$).
+\end{proof}
+
+\subsection{Explicit \texorpdfstring{$K_4$}{K4}-Bordered \texorpdfstring{$\AME(10,3)$}{AME(10,3)} Parent Seed}
+Over $\F_9 = \F_3[x]/(x^2+x+2)$ (encoded $a_0 + 3a_1$), the Hermitian self-dual $K_4$-bordered $[10,5,6]_9$ generator $[I_5 \mid A]$ has exact block
+\[
+A = \begin{pmatrix}
+1 & 1 & 1 & 1 & 1 \\
+1 & 3 & 4 & 6 & 7 \\
+1 & 4 & 3 & 7 & 6 \\
+1 & 6 & 7 & 4 & 3 \\
+1 & 7 & 6 & 3 & 4
+\end{pmatrix}, \qquad A\bar{A}^{\mathrm{T}} = -I_5,
+\]
+which transforms under local $\SL(2,3)$ Cliffords to a symmetric $\F_3$-graph $C_{10}$ passing $252/252$ balanced cuts (used to seed cubic mixed-phase evaluations on $\AME(10,6)$).
+
+\section{Qudit Terwilliger Algebras, Level-2 Equations, and Calibration Witnesses}
+\label{app:sdp}
+
+\subsection{Explicit Integer-Congruence Blocks for \texorpdfstring{$d=4$}{d=4} and \texorpdfstring{$d=3$}{d=3}}
+For integer parameters $0 \le k \le \lfloor m/2\rfloor$, $0 \le t \le m$, and $i,j \in [k, m-k]$ (applied below with $m = c$), define the Hahn/Johnson combinatorial tensor
+\begin{equation}
+\beta^{m,t}_{i,j,k} := \sum_{u=t}^{m} (-1)^{t-u} \binom{u}{t}\binom{m-2k}{m-k-u}\binom{m-k-u}{i-u}\binom{m-k-u}{j-u} \in \Z.
+\end{equation}
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{$d=4$ ($\Sp(4,2)^n \rtimes S_n$, pure $\Q$):} Orbital multiplicity is
+\[
+\gamma_4(\mathbf{c}) = \frac{n!}{c_{00}!\,c_{10}!\,c_{01}!\,c_=!\,c_+!\,c_-!}\, 15^{c_{10}+c_{01}+c_=+c_++c_-}\, 6^{c_+}\, 8^{c_-}.
+\]
+With $c := n - n_9 - n_5$ and congruence $D^{(4)}_{i_0} = 15^{i_0/2}\sqrt{\binom{c-2k}{i_0-k}}$, the primal block $(n_9,n_5,k)$ has exact integer linear entries
+\[
+\widehat{B}^{(n_9,n_5,k)}_{i_0,j_0}(x) = \sum_{t_0=\max(0,i_0+j_0-c)}^{\min(i_0,j_0)} 15^{i_0+j_0-t_0}\beta_{i_0,j_0,k}^{c,t_0} \sum_{c_=+c_++c_- = t_0+n_9+n_5} \Lambda_4(c_=,c_+,c_-;n_9,n_5,t_0)\, x_{\mathbf{c}},
+\]
+where $c_{10}=i_0-t_0$, $c_{01}=j_0-t_0$, $c_{00}=c-i_0-j_0+t_0$, and
+\[
+\Lambda_4(c_=,c_+,c_-;n_9,n_5,t_0) := [x^{c_=} y^{c_+} z^{c_-}]\; (x+y-2z)^{n_9}(x-3y+2z)^{n_5}(x+6y+8z)^{t_0} \in \Z.
+\]
+\item \textbf{$d=3$ ($\SL(2,3)^n \rtimes S_n$, $\Q(\sqrt{3})$):} Orbital multiplicity is
+\[
+\gamma_3(\mathbf{c}) = \frac{n!}{c_{00}!\,c_{10}!\,c_{01}!\,c_=!\,c_{\mathrm{opp}}!\,c_+!\,c_-!}\, 8^{c_{10}+c_{01}+c_=+c_{\mathrm{opp}}+c_++c_-}\, 3^{c_++c_-}.
+\]
+With $c := n - n_3 - n_+ - n_-$ ($n_+ \ge n_-$) and $D^{(3)}_{i_0} = 8^{i_0/2}\sqrt{\binom{c-2k}{i_0-k}}$,
+\[
+\widehat{B}^{(n_3,n_+,n_-,k)}_{i_0,j_0}(r) = \sum_{t_0=\max(0,i_0+j_0-c)}^{\min(i_0,j_0)} 8^{i_0+j_0-t_0}\beta_{i_0,j_0,k}^{c,t_0} \sum_{\substack{c_=+c_{\mathrm{opp}}+c_++c_- \\ = t_0+n_3+n_++n_-}} \Lambda_3\,\eta_{(c_+-c_-)\bmod 3}\, r_{\mathbf{c}},
+\]
+where $\Lambda_3 := [w^{c_=}x^{c_{\mathrm{opp}}}y^{c_+}z^{c_-}]\,(w+x-y-z)^{n_3}(w-x+i\sqrt{3}y-i\sqrt{3}z)^{n_+}(w-x-i\sqrt{3}y+i\sqrt{3}z)^{n_-}(w+x+3y+3z)^{t_0}$.
+Complement blocks replace $x_{\mathbf{c}}$ (or $\eta_{(c_+-c_-)\bmod 3} r_{\mathbf{c}}$) by $x^{(0)}_{k(\mathbf{c})}\mathbf{1}_{k(\mathbf{c})\notin (0,\delta)} - x_{\mathbf{c}}$ without any $\eta$ phase on $x^{(0)}_{k(\mathbf{c})}$.
+\end{itemize}
+
+\subsection{Level-2 Linear Equalities and Pure-\texorpdfstring{$\Q$}{Q} \texorpdfstring{$W^{(3)}$}{W(3)} Schur--Weyl Generating Forms}
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{$\mathrm{Proj}$ ($s \in \{\delta,\dots,n\}$, $w \in \{0,\delta,\dots,s\}$):}
+\[
+\sum_{\mathbf{c}:\; i(\mathbf{c})=w,\; c_{00}\ge n-s} \binom{c_{00}}{n-s}\gamma_D(\mathbf{c})\,\mathrm{Re}(x_{\mathbf{c}}) = \binom{n-w}{s-w} D^{2s-n} A_w.
+\]
+\item \textbf{$\mathrm{PT3}$ ($1 \le s \le \lfloor n/2\rfloor$):} For $d=4$:
+\[
+\sum_{\mathbf{c}} \frac{\gamma_4(\mathbf{c})}{\binom{n}{c_-}}\left[\sum_{a=\max(0,c_--(n-s))}^{\min(s,c_-)} (-1)^{c_--a}\binom{s}{a}\binom{n-s}{c_--a}\right] x_{\mathbf{c}} = \frac{16^n}{4^{2s}}.
+\]
+For $d=3$: let $Q_{n,s}(c_+,c_-) := [y_+^{c_+} y_-^{c_-} y_0^{n-c_+-c_-}]\,(y_0+y_++y_-)^s(y_0+\omega^2 y_+ + \omega y_-)^{n-s} \in \Z[\omega]$; then $\sum_{\mathbf{c}} \frac{\gamma_3(\mathbf{c})}{\binom{n}{c_+,c_-,n-c_+-c_-}}\,\mathrm{Re}(Q_{n,s}(c_+,c_-)\eta_{(c_+-c_-)\bmod 3})\,r_{\mathbf{c}} = 9^n / 3^{2s}$.
+\item \textbf{$W^{(3)} \succeq 0$ Schur--Weyl Blocks:} Using $D_s^{(W)} = \sqrt{\binom{d_{\mathrm{blk}}}{s}}$ ($d_{\mathrm{blk}} = m_E - 2k$), each block $(m_1, m_s, m_E, k)$ is
+\[
+\widehat{B}^{(m_1,m_s,m_E,k)}_{s,r}(x) = \sum_{\mathbf{c}} x_{\mathbf{c}}\, [y^{\mathbf{c}}]\Big(M_1(y)^{m_1} M_s(y)^{m_s} \det(M_E(y))^k\, \widehat{\mathrm{Sym}}^{d_{\mathrm{blk}}}(M_E(y))_{s,r}\Big) \succeq 0,
+\]
+where $\widehat{\mathrm{Sym}}^{d_{\mathrm{blk}}}\!\bigl(\begin{smallmatrix} u_{00} & u_{01} \\ u_{10} & u_{11} \end{smallmatrix}\bigr)_{s,r} := \sum_p \frac{d_{\mathrm{blk}}!}{p!(s-p)!(r-p)!(d_{\mathrm{blk}}-r-s+p)!} u_{00}^{d_{\mathrm{blk}}-r-s+p} u_{01}^{r-p} u_{10}^{s-p} u_{11}^p$.
+For $d=4$: $M_1(y) = \frac{15}{8}(y_{00}+3(y_{10}+y_{01}+y_=)+6y_+)$, $M_s(y) = \frac{3}{8}(y_{00}-5(y_{10}+y_{01}+y_=)+30y_+)$, and $M_E(y) = \bigl(\begin{smallmatrix}u_I+u_z & u_b \\ u_c & u_I-u_z\end{smallmatrix}\bigr)$ with $u_I = \frac{15}{16}(y_{00}-y_{10}-y_{01}-y_=-6y_+)$, $u_z = -\frac{15}{2}i\sqrt{3}y_-$, $u_b = \frac{15}{4}(y_=+\omega y_{10}+\omega^2 y_{01})$, $u_c = \frac{15}{4}(y_=+\omega^2 y_{10}+\omega y_{01})$.
+For $d=3$: $M_1(y) = \frac{1}{9}(20 y_{00} + 40(y_{10}+y_{01}+y_=) + 16 y_{\mathrm{opp}} - 24\omega y_+ - 24\omega^2 y_-)$, $M_s(y) = \frac{1}{9}(2y_{00}-8(y_{10}+y_{01}+y_=)+16 y_{\mathrm{opp}} - 24\omega y_+ - 24\omega^2 y_-)$, and
+\[
+M_E(y) = \frac{8}{9}\big(y_{00} - (y_{10}+y_{01}+y_=+y_{\mathrm{opp}})\big)I_2 + \frac{8}{3}\begin{pmatrix} 2\omega y_+ - \omega^2 y_- & \omega y_{10} + \omega^2 y_{01} + y_= \\ \omega^2 y_{10} + \omega y_{01} + y_= & -\omega y_+ + 2\omega^2 y_- \end{pmatrix},
+\]
+contracted globally with $\eta_{(c_+-c_-)\bmod 3}$ (not site-wise, because $\eta_1^3 = -1 \neq +1$ has period~$6$), yielding entries $100\%$ in pure $\Q$ for all $n$.
+\end{itemize}
+
+\subsection{Explicit Stabilizer Calibration Witnesses (\texorpdfstring{$M_{9,3}, M_{10,3}, M_{10,4}, Q_{11,4}$}{M93, M103, M104, Q114})}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item $M_{9,3}$ ($\AME(9,3)$, $\F_3$-graph, $126/126$ cuts rank~$4$, $A_w=[1,0,0,0,0,252,1176,3672,7794,6788]$):
+\[
+M_{9,3} = \begin{pmatrix}
+0&0&1&1&1&2&2&1&2\\
+0&0&2&0&0&1&0&1&2\\
+1&2&0&1&2&1&0&2&1\\
+1&0&1&0&0&0&2&2&0\\
+1&0&2&0&0&0&2&0&1\\
+2&1&1&0&0&0&2&0&0\\
+2&0&0&2&2&2&0&0&2\\
+1&1&2&2&0&0&0&0&1\\
+2&2&1&0&1&0&2&1&0
+\end{pmatrix}.
+\]
+\item $M_{10,3}$ ($\AME(10,3)$, block $5+5$ double-circulant $\F_3$-graph $\bigl(\begin{smallmatrix} B_{\mathrm{diag}} & B_{\mathrm{off}} \\ B_{\mathrm{off}}^{\mathrm{T}} & B_{\mathrm{diag}} \end{smallmatrix}\bigr)$, $252/252$ cuts rank~$5$): diagonal $5\times 5$ circulant blocks $B_{\mathrm{diag}}$ with first row $[0,1,1,1,1]$ and upper-right $5\times 5$ circulant block $B_{\mathrm{off}}$ with first row $[1,2,1,0,0]$ (and lower-left transpose $B_{\mathrm{off}}^{\mathrm{T}}$).
+\item $M_{10,4}$ ($\AME(10,4)$, block $5+5$ double-circulant $\F_4$-graph $\bigl(\begin{smallmatrix} B_{\mathrm{diag}} & B_{\mathrm{off}} \\ B_{\mathrm{off}}^{\mathrm{T}} & B_{\mathrm{diag}} \end{smallmatrix}\bigr)$ over $\{0,1,\omega,\omega^2\}$ encoded $0,1,2,3$, $252/252$ cuts rank~$5$): diagonal $5\times 5$ circulant blocks $B_{\mathrm{diag}}$ with first row $[0,1,0,0,1]$ and upper-right $5\times 5$ circulant block $B_{\mathrm{off}}$ with first row $[0,2,0,2,1]$ (and lower-left transpose $B_{\mathrm{off}}^{\mathrm{T}}$).
+\item $Q_{11,4}$ ($\AME(11,4)$, $22$-qubit $11$-block-circulant binary graph, $462/462$ cuts rank~$10$): generated by 2-bit cyclic shifts modulo $22$ of the first two rows
+\begin{align*}
+\text{Row }0 &= [0,0,\; 0,1,\; 1,0,\; 1,1,\; 0,0,\; 0,0,\; 0,0,\; 0,0,\; 1,1,\; 1,0,\; 0,1], \\
+\text{Row }1 &= [0,0,\; 1,1,\; 0,1,\; 1,0,\; 0,0,\; 0,0,\; 0,0,\; 0,0,\; 1,0,\; 0,1,\; 1,1].
+\end{align*}
+\end{enumerate}
+
+\section{Proof of Theorem~\ref{thm:hessian} (Exact Riemannian Hessian on Cut-Projectors)}
+\label{app:hessian}
+
+\begin{proof}
+Fix a bipartition $\pi = (A_\pi \mid A_\pi^c)$ of $8$ ququads ($4 \mid 4$) and write $M_0 := M_\pi(\psi_0) \in \C^{256 \times 256}$, so $\rho_\pi = M_0 M_0^\dagger = r_\pi^{-1} \Pi_\pi$ and $\tilde{\rho}_\pi := M_0^\dagger M_0 = r_\pi^{-1} \Pi_{\pi^c}$ have common rank $r_\pi$. Taking the singular value decomposition on the support $\mathrm{im}(\Pi_\pi) \otimes \mathrm{im}(\Pi_{\pi^c})$, $M_0$ equals $r_\pi^{-1/2} U_\pi$ on the $r_\pi \times r_\pi$ support block and $0$ elsewhere. Let $\ket{\delta} \in T_{\psi_0} S^{2\cdot 4^8-1}$ be a unit tangent vector ($\|\delta\|_2 = 1$, $\mathrm{Re}\langle \psi_0 | \delta \rangle = 0$), and write $dM := M_\pi(\delta) = \bigl(\begin{smallmatrix} dM_{00} & dM_{01} \\ dM_{10} & dM_{11}\end{smallmatrix}\bigr)$ in the orthogonal decompositions $\Pi_\pi \oplus \Pi_\pi^\perp$ and $\Pi_{\pi^c} \oplus \Pi_{\pi^c}^\perp$, with $Z := U_\pi^\dagger dM_{00}$. Along the unit-sphere geodesic $\gamma(t) = \cos(t)\psi_0 + \sin(t)\delta$, expanding $M(t) = M_0 + t\, dM - \frac{t^2}{2} M_0 + O(t^3)$ yields
+\[
+\rho(t) := M(t)M(t)^\dagger = \rho_0 + t(M_0 dM^\dagger + dM M_0^\dagger) + t^2(dM\,dM^\dagger - \rho_0) + O(t^3),
+\]
+where $\rho_0 = \rho_\pi$. Evaluating $\Tr(\rho(t)^2)$ up to $O(t^2)$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item The $O(t)$ coefficient is $2\Tr(\rho_0(M_0 dM^\dagger + dM M_0^\dagger)) = \frac{4}{r_\pi}\mathrm{Re}\Tr(M_0^\dagger dM) = \frac{4}{r_\pi}\mathrm{Re}\langle \psi_0|\delta\rangle = 0$, proving $\ket{\psi_0}$ is a Riemannian critical point on every cut simultaneously.
+\item The coefficient of $\frac{1}{2}t^2$ (the Hessian of $\Tr(\rho_\pi^2)$) is
+\[
+H_\pi(\delta,\delta) = 4\Tr(\rho_0\, dM\, dM^\dagger) - 4\Tr(\rho_0^2) + 2\Tr\!\big((M_0 dM^\dagger + dM M_0^\dagger)^2\big).
+\]
+Using $\Tr(\rho_0^2) = r_\pi^{-1}$, $\Tr(\rho_0\,dM\,dM^\dagger) = r_\pi^{-1}(\|Z\|_F^2 + \|dM_{01}\|_F^2)$, and computing the block traces of $(M_0 dM^\dagger + dM M_0^\dagger)^2$ via $M_0 dM^\dagger = r_\pi^{-1/2}\bigl(\begin{smallmatrix} Z^\dagger & U_\pi dM_{10}^\dagger \\ 0 & 0\end{smallmatrix}\bigr)$ (after rotating the support by $U_\pi$):
+\[
+\Tr\!\big((M_0 dM^\dagger + dM M_0^\dagger)^2\big) = \frac{1}{r_\pi}\|Z + Z^\dagger\|_F^2 + \frac{2}{r_\pi}\|dM_{10}\|_F^2.
+\]
+Substituting $\|Z\|_F^2 + \|dM_{01}\|_F^2 + \|dM_{10}\|_F^2 + \|dM_{11}\|_F^2 = \|dM\|_F^2 = 1$ yields
+\[
+H_\pi(\delta,\delta) = \frac{4}{r_\pi}\big(\|Z\|_F^2 + \|dM_{01}\|_F^2 + \|dM_{10}\|_F^2 - 1\big) + \frac{2}{r_\pi}\|Z+Z^\dagger\|_F^2 = \frac{4}{r_\pi}\left(\frac{1}{2}\|Z+Z^\dagger\|_F^2 - \|dM_{11}\|_F^2\right).
+\]
+Multiplying by $256$ and summing over all $\pi \in \calB_{4,4}$ proves~\eqref{eq:hessian-exact}.
+\item If $\ket{\psi_0}$ is a $16$-qubit stabilizer state stabilized by $\calS \subset \calP_{16}$, the Pauli syndrome basis $\{E_a\ket{\psi_0}, iE_a\ket{\psi_0}\}$ is orthonormal and every cut projector $\Pi_\pi$ projects onto cosets invariant under local stabilizers $\calS_{A_\pi} \otimes \calS_{A_\pi^c}$. On each syndrome basis direction, $\|dM_{11,\pi}\|_F^2 \in \{0,1\}$ while $Z_\pi$ acts as $r_\pi^{-1/2}$ times a signed (or imaginary) coset permutation on $\mathrm{im}(\Pi_\pi)$, so $\frac{1}{2}\|Z_\pi+Z_\pi^\dagger\|_F^2 \in \{0,2\}$ (every nonzero eigenvalue of $Z_\pi + Z_\pi^\dagger$ equals $\pm 2 r_\pi^{-1/2}$, giving $\|Z_\pi+Z_\pi^\dagger\|_F^2 = 4$). When $r_\pi = 256$, $\Pi_\pi^\perp = 0$ forces $dM_{11,\pi} = 0$, giving $\frac{1024}{256}\cdot\frac{1}{2}\|Z_\pi+Z_\pi^\dagger\|_F^2 \in \{0,8\} \subset 8\Z$; when $r_\pi < 256$, $r_\pi \mid 128$ yields $\frac{1024}{r_\pi} \in 8\Z$ unconditionally, quantizing every fixed-syndrome block of $\mathrm{Hess}_S F(\psi_0)$ to integer multiples of $8$. Exact matrix-free Lanczos checks confirm $\lambda_{\min}=0$, $\lambda_{\mathrm{next}}=8.0000$, $\lambda_{\max}=336.0000$ at $F=7$, and $\lambda_{\min}=0$, $\lambda_{\max}=304.0000$ on the snapped $F=3$ binary stabilizer configuration (snapped from a continuous iterate $3.68\times 10^{-2}$~rad from $\pi/2$ phases).
+\end{enumerate}
+\end{proof}
+
+\section{Complete Catalog of Exhaustive Exclusions and Near-Miss Bounds}
+\label{app:exclusions}
+
+Table~\ref{tab:full-exclusions} documents the complete verified catalog of exhaustive searches and structural exclusions across all open cells investigated in this work. All finite-field and binary-graph searches employed exact integer arithmetic with zero floating-point tolerances.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.88}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\caption{Comprehensive catalog of verified exhaustive exclusions, algebraic no-gos, and non-exhaustive $\Sp(8,\F_8)$ search benchmarks across open Huber--Wyderka cells. ``Orbits'' / ``Best'' denotes failing cut orbits over total orbits in the symmetry-reduced search.}
+\label{tab:full-exclusions} \\
+\toprule
+Cell & Family / Manifold & Exact Search Scope / Theorem & Outcome (Best Defect) \\
+\midrule
+\endfirsthead
+\toprule
+Cell & Family / Manifold & Exact Search Scope / Theorem & Outcome (Best Defect) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\AME(16,8)$ & Pure GRS $[16,8,9]_{64}$ & All $S \subset \mathbb{P}^1(\F_{64})$ (Thm.~\ref{thm:grs-boundary}) & Algebraic no-go \\
+ & Extended constacyclic $[15,7]_{64}$ & All $\lambda \in \mu_9$ (Thm.~\ref{thm:constacyclic}) & Algebraic no-go \\
+ & $1+7$ bordered $\Z_7$ over $\F_{64}$ & $13{,}502{,}538$ canonical ($2+(7\times 2) \cong 1+7$) & $0$ hits \\
+ & $1+(3\times 5)$ $\Z_3$ over $\F_{64}$ & Degree sum $d_0+d_1+d_2 \le 7 < 8$ & Algebraic no-go \\
+ & Order-$8$ circulants ($\Z_8,\Z_2^3,\Z_4\times\Z_2,D_4,Q_8$) & Up to $1{,}842{,}216$ canonical over $\F_{64}$ & $0$ hits ($7/832$ on $Q_8$) \\
+ & $1+(5\times 3)$ $\Z_5$ quasi-cyclic & $4{,}029{,}480$ canonical ($1{,}287$ orbits) & $0$ hits ($7/1287$) \\
+ & $2$-twist TGRS over $\F_{64}$ & $43$ $S$-sets $\times$ $13$ twists & $0$ Hermitian weights \\
+ & $\Z_2^2(2\times 2)\cap \Sp(8,\F_8)$ & $26{,}817{,}832$ canonical ($946$ orbits) & $0$ hits ($10/946$) \\
+ & Order-$16$ $\F_8$-graphs $Q_{16}, M_{16}$ & $2{,}396{,}745$ / $19{,}173{,}961$ canonical & $0$ hits ($8/437$ on $M_{16}$) \\
+ & $\Sp(8,\F_8)$ pair-row Depth-2 (non-exhaustive) & $7.91\times 10^9$ Depth-2 evals ($33{,}936$ prefixes) & $0$ Depth-3 survivors \\
+ & $\Sp(8,\F_8)$ Hyperbolic-Cauchy (non-exhaustive) & $3{,}298$ orbits ($0/34$ real failures) & Best $9/3{,}298$ ($17/6{,}434$ min.) \\
+\midrule
+$\AME(18,8)$ & $\Z_9$ and $\Z_3^2$ circulants over $\F_{64}$ & $43{,}046{,}721$ each ($9^8$) & $0$ hits \\
+ & Extended constacyclic $[17,8]_{64}$ & All $36$ codes ($\lambda \in \mu_9$) & $0$ MDS \\
+ & $\mu_9$ constacyclic $[I_9\mid M_\lambda]$ ($\zeta_3,\zeta_3^2,\zeta_9$) & $15{,}000{,}633$ ($\zeta_3$) + $1{,}657{,}009$ ($\zeta_9$) & $0$ hits ($15/2703$ on $\zeta_9$) \\
+ & $1+\Z_{17}$ bordered $\F_8$-graph & $299{,}669$ canonical ($1{,}430$ orbits) & $0$ hits (max prefix $123/1430$) \\
+ & Anti-linear $Q A Q = \bar{A}$ ($r=1,3$ fixed pts) & Forced $r\times r$ vanishing minors & Algebraic no-go \\
+ & $2$-twist TGRS & $64$ $S$-sets & $0$ Hermitian weights \\
+\midrule
+$\AME(16,5)$ & $\Z_8, \Z_4\times\Z_2, \Z_2^3, D_4, Q_8$ over $\F_{25}$ & $82{,}944$--$279{,}936$ canonical each & $0$ hits \\
+ & $1+7$ $\Z_7$ over $\F_{25}$ & $301{,}644$ canonical & $0$ hits \\
+ & All $\mu_6$ constacyclic $[16,8]_{25}$ & Exhaustive over $\mu_6$ & $0$ hits \\
+ & Order-$16$ $\F_5$-graphs ($Q_{16},M_{16},Q_8\times\Z_2,\Z_4^2,SD_{16}$) & $195{,}312$--$4{,}882{,}812$ canonical each & $0$ hits ($19/437$ on $M_{16}$) \\
+ & All $120$ $\SL(2,5)$ Bell proj.\ of $\AME(18,5)$ & All $153\times 120 = 18{,}360$ projections ($\det=-1$) & $0$ hits \\
+ & $2$-twist TGRS over $\F_{25}$ & $33$ $S$-sets & $0$ Hermitian weights \\
+\midrule
+$\AME(16,7)$ & $\Z_8, \Z_4\times\Z_2, \Z_2^3, D_4, Q_8$ over $\F_{49}$ & $1{,}376{,}256$--$2{,}097{,}152$ canonical & $0$ hits \\
+ & $1+7$ $\Z_7$ char-7 nilpotent & $705{,}894$ canonical ($361.4\text{M}$ raw) & $0$ hits \\
+ & $1+(5\times 3)$ $\Z_5$ quasi-cyclic & $1{,}154{,}400$ canonical ($1{,}287$ orbits) & $0$ hits ($10/1287$) \\
+ & Negacyclic $x^8+1$ \& all $\mu_8$ constacyclic & $663{,}552$ ($0$ at $4\times 4$) & $0$ hits \\
+ & Order-$16$ $\F_7$-graphs ($Q_{16},M_{16},\Z_4^2,Q_8\times\Z_2$) & $1{,}921{,}600$--$13{,}451{,}202$ canonical & $0$ hits ($9/437$ on $M_{16}$) \\
+ & All $336$ $\SL(2,7)$ Bell proj.\ of $\AME(18,7)$ & All $153\times 336 = 51{,}408$ projections ($\det=-1$) & $0$ hits \\
+ & $2$-twist TGRS over $\F_{49}$ & $40$ $S$-sets & $0$ Hermitian weights \\
+\midrule
+$\AME(15,5)$ & Repeated-root $[15,7]_{25}$ constacyclic & Thm.~\ref{thm:constacyclic} (all $\lambda \in \mu_6$) & Algebraic no-go \\
+ & $1+D_7$ $\F_5$-graph & $4{,}882{,}812$ canonical tuples ($478$ orbits) & $0$ hits ($9/478$) \\
+\midrule
+$\AME(13,4)$ & $1+D_6$ over $\F_4$ & $1{,}273{,}428$ canonical ($156$ orbits) & $0$ hits ($4/156$) \\
+ & $26$-qubit $\Z_{13}$ ($2\times 2$ binary blocks) & $12{,}577{,}500$ $\GL_2(2)$-reduced & $0$ hits ($2/132$) \\
+ & $26$-qubit $1+\Z_{12}$, $1+\mathrm{Dic}_3$, $1+A_4$ & $8{,}388{,}608$; $8{,}388{,}608$; $33{,}554{,}432$ & $0$ hits ($6/146$, $9/146$, $6/152$) \\
+\midrule
+$\AME(14,4)$ & Extended $[13,6]_{16}$ constacyclic & Thm.~\ref{thm:constacyclic} (all $5$ $\lambda\in \mu_5$) & Algebraic no-go \\
+ & $\Z_7$, $D_7$, $1+6\;\Z_6$ over $\F_{16}$ & Exhausted; $524{,}288$; $2{,}880$ canonical & $0$ hits \\
+ & $2$-twist TGRS over $\F_{16}$ & All $120$ $S$-sets & $0$ Hermitian weights \\
+ & $28$-qubit $1+\Z_{13}$ binary blocks & $16{,}777{,}216$ canonical & $0$ hits ($21/132$) \\
+\midrule
+$\AME(19,7/8/9)$ & $\Z_{19}$ circulant $\F_q$-graphs; $[19,9]_{64}$ & $747{,}329$; $710{,}269$; $2{,}690{,}979$ canonical & $0$ hits \\
+ & $\Z_{19}\rtimes H_6$ ($q=5,7,8,9$) \& $\Z_{19}\rtimes\Z_3$ ($q=7$) & Exhausted & $0$ hits \\
+$\AME(20\text{--}30,q)$ & Valid extended constacyclic ($7$ cells) & $(20,5)$, $(20,7)$, $(20,9)$, $(24,8)$, $(24,9)$, $(26,11)$, $(30,11)$ & $0$ MDS codes \\
+ & $[21,10]_{81}$, $[23,11]_{121}$, $\Z_{21}\rtimes\Z_3$ ($q=8,9$) & Thm.~\ref{thm:constacyclic}; exhaustive group scan & $0$ hits \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\clearpage
+\section{Standalone Lean 4.16.0 Formalization Architecture}
+\label{app:lean}
+
+To eliminate trust in floating-point approximations, external computer-algebra systems, or search-implementation bugs, both newly discovered constructions $\AME(15,8)$ and $\AME(17,8)$ are formally verified from first principles in Lean~4.16.0 inside the accompanying archive.
+
+\subsection{Zero-Trust Footprint and Kernel Discipline}
+The formalization comprises nine core specification/proof modules totaling $17{,}633$ lines of standalone Lean~4.16.0 code (zero external libraries such as Mathlib) together with generated certificate modules. Every certificate theorem satisfies three strict verification invariants:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom \texttt{axiom}s:} Every computational check discharges via direct kernel reflexivity (\texttt{Eq.refl}), compelling Lean's trusted C++ kernel to evaluate the ground equality from first principles. Inspecting axioms via \texttt{\#print axioms} on both main witness theorems (\texttt{graph\_ame} for $\AME(15,8)$ and $\AME(17,8)$) returns solely Lean's standard core foundation \texttt{[propext, Classical.choice, Quot.sound]} (and certificate manifest metadata depends on zero axioms).
+\item \textbf{Verified Finite-Field Construction:} The extension field $\F_8 = \F_2[\alpha]/(\alpha^3+\alpha+1)$ is explicitly constructed as a \texttt{FqGraphFieldSpec 2 8} instance whose addition, multiplication, negation, inverse, polynomial equivalence, and surjective trace homomorphism $\Tr : \F_8 \to \F_2$ are kernel-checked across all $8^3 = 512$ field triples.
+\item \textbf{Universal Quantum Equivalence Theorem (\texttt{IsFqGraphAme}):} For an arbitrary unitary character $\chi : \F_p \to C$ into an arbitrary commutative ring with involution $(C, *, \chi)$ satisfying orthogonality cancellation, the formalization proves Theorem~\ref{thm:fq-graph-ame} inside Lean (via \texttt{fqGraph\_cut\_ame\_\allowbreak of\_left\_inv}): whenever every balanced bipartition mask $(A,T)$ admits a subset $S \subseteq T$ and matrix $V \in \F_q^{k\times k}$ with $V \cdot \Gamma[S,A] = I_k$, every off-diagonal entry of the reduced density matrix vanishes and every diagonal entry equals $q^{N-k}$.
+\end{enumerate}
+
+\subsection{Bit-Trie Cut Coverage, Dihedral Shift Invariance, and SWAR Arithmetic}
+Verifying all $\binom{17}{8} = 24{,}310$ balanced cuts inside the Lean kernel is compressed cleanly without sacrificing soundness:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Dihedral Orbit Compression:} A formal invariance theorem (\texttt{circulant\_orbits\_cover\_ame}) proves that cyclic rotations $A \mapsto (A + 1)\bmod N$ and reflections $A \mapsto (N - A)\bmod N$ preserve left-invertibility of $\Gamma[S,A]$ for any symmetric $\Z_N$-circulant $\Gamma$, reducing $\binom{15}{7}=6{,}435$ cuts to $232$ dihedral representatives (from $429$ cyclic orbits) and $\binom{17}{8}=24{,}310$ cuts to $750$ dihedral representatives (from $1{,}430$ cyclic orbits).
+\item \textbf{Pruned \texttt{BitTrie} Completeness:} A balanced-weight binary trie \texttt{combTrieBal k (N - k)} encodes the set of all $\binom{N}{k}$ balanced indicator masks. Kernel reflexivity checks \texttt{BitTrie.sub} inclusion of \texttt{combTrieBal} inside the union of all $N$ cyclic rotations of the verified orbit witnesses and their reflections, proving $100\%$ balanced-cut coverage.
+\item \textbf{SIMD-within-a-Register (\texttt{SWAR}) Row Verification:} To evaluate $k\times k$ matrix products over $\F_8$ at kernel speed, $k$-tuples of $3$-bit $\F_8$ elements are packed into single \texttt{Nat} words and multiplied against verified lookup rows, with soundness proved unconditionally against the abstract \texttt{FieldSpec (Fin 8)} specification. The entire Lean~4.16.0 archive builds cleanly with \texttt{lake build --wfail} with zero warnings in under $75$ seconds.
+\end{itemize}
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

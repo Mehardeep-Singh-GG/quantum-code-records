@@ -1,0 +1,29 @@
+# Lean build artifacts
+lean/.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Compiled binaries
+*.o
+*.dylib
+*.so
+sdp/sdp_ipm
+sdp/exact_pair_enumerator
+sdp/modp_gram_inv
+sdp/modp_indep
+verify/cleanroom_verify_mds
+
+# macOS metadata
+.DS_Store

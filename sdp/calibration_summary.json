@@ -1,0 +1,444 @@
+{
+  "feasible_sdp": [
+    {
+      "problem": "AME(6,2)",
+      "n": 6,
+      "d": 2,
+      "include_w3": false,
+      "status": "FEASIBLE",
+      "t_star": -4.902114558800959e-12,
+      "elapsed_sec": 0.025
+    },
+    {
+      "problem": "AME(4,3)",
+      "n": 4,
+      "d": 3,
+      "include_w3": true,
+      "status": "FEASIBLE",
+      "t_star": -6.432242029818068e-16,
+      "elapsed_sec": 0.156
+    },
+    {
+      "problem": "AME(6,3)",
+      "n": 6,
+      "d": 3,
+      "include_w3": true,
+      "status": "FEASIBLE",
+      "t_star": -5.366193302357464e-15,
+      "elapsed_sec": 1.888
+    },
+    {
+      "problem": "AME(9,3)",
+      "n": 9,
+      "d": 3,
+      "include_w3": false,
+      "status": "FEASIBLE",
+      "t_star": -2.168140591892234e-12,
+      "elapsed_sec": 20.072
+    },
+    {
+      "problem": "AME(10,3)",
+      "n": 10,
+      "d": 3,
+      "include_w3": false,
+      "status": "FEASIBLE",
+      "t_star": -3.85618758502539e-11,
+      "elapsed_sec": 18.062
+    },
+    {
+      "problem": "AME(4,4)",
+      "n": 4,
+      "d": 4,
+      "include_w3": true,
+      "status": "FEASIBLE",
+      "t_star": -5.78072615191579e-12,
+      "elapsed_sec": 0.088
+    },
+    {
+      "problem": "AME(6,4)",
+      "n": 6,
+      "d": 4,
+      "include_w3": true,
+      "status": "FEASIBLE",
+      "t_star": -2.2540342074235763e-12,
+      "elapsed_sec": 0.236
+    },
+    {
+      "problem": "AME(10,4)",
+      "n": 10,
+      "d": 4,
+      "include_w3": false,
+      "status": "FEASIBLE",
+      "t_star": -2.0685379871597536e-11,
+      "elapsed_sec": 0.938
+    },
+    {
+      "problem": "AME(11,4)",
+      "n": 11,
+      "d": 4,
+      "include_w3": false,
+      "status": "FEASIBLE",
+      "t_star": -7.417200678171566e-11,
+      "elapsed_sec": 2.052
+    }
+  ],
+  "infeasible_sdp": [
+    {
+      "problem": "AME(7,2)",
+      "n": 7,
+      "d": 2,
+      "kind": "sdp_only",
+      "status": "INFEASIBLE_CERTIFIED",
+      "t_star": -2.667107193066806e-05,
+      "mu_star": 2.327852478162763e-05,
+      "elapsed_sec": 0.09
+    },
+    {
+      "problem": "AME(8,3)",
+      "n": 8,
+      "d": 3,
+      "kind": "shadow_and_sdp",
+      "status": "INFEASIBLE",
+      "t_star": -0.7901234568044837,
+      "mu_star": null,
+      "elapsed_sec": 2.296,
+      "negative_shadow": [
+        [
+          0,
+          "-32/81"
+        ]
+      ]
+    },
+    {
+      "problem": "AME(12,3)",
+      "n": 12,
+      "d": 3,
+      "kind": "shadow_and_sdp",
+      "status": "INFEASIBLE",
+      "t_star": -1.3168724280101083,
+      "mu_star": null,
+      "elapsed_sec": 88.353,
+      "negative_shadow": [
+        [
+          0,
+          "-160/243"
+        ]
+      ]
+    },
+    {
+      "problem": "AME(12,4)",
+      "n": 12,
+      "d": 4,
+      "kind": "shadow_and_sdp",
+      "status": "INFEASIBLE",
+      "t_star": -1.2656250000194111,
+      "mu_star": null,
+      "elapsed_sec": 4.037,
+      "negative_shadow": [
+        [
+          0,
+          "-81/1024"
+        ]
+      ]
+    }
+  ],
+  "cleanroom_certs": [
+    {
+      "file": "ame_12_3_nonexist_sdp.json",
+      "cleanroom_ok": true,
+      "mode": "unmodified cleanroom_verify_sdp",
+      "detail": {
+        "status": "PASS",
+        "n": 12,
+        "d": 3,
+        "symmetry_algebra": "MacWilliams_Shadow_d3",
+        "field": "Q",
+        "num_blocks": 1,
+        "block_dims": [
+          1
+        ],
+        "dual_objective": "-320/243",
+        "cleanroom_terwilliger": "Not run (non-Terwilliger test)",
+        "elapsed_sec": 0.0005
+      }
+    },
+    {
+      "file": "ame_12_3_nonexist_shadow.json",
+      "cleanroom_ok": true,
+      "mode": "unmodified cleanroom_verify_sdp",
+      "detail": {
+        "status": "PASS",
+        "type": "rational_shadow",
+        "n": 12,
+        "d": 3,
+        "negative_shadows": [
+          [
+            0,
+            "-160/243"
+          ]
+        ],
+        "elapsed_sec": 0.0025
+      }
+    },
+    {
+      "file": "ame_12_4_nonexist_sdp.json",
+      "cleanroom_ok": true,
+      "mode": "unmodified cleanroom_verify_sdp",
+      "detail": {
+        "status": "PASS",
+        "n": 12,
+        "d": 4,
+        "symmetry_algebra": "MacWilliams_Shadow_d4",
+        "field": "Q",
+        "num_blocks": 1,
+        "block_dims": [
+          1
+        ],
+        "dual_objective": "-81/64",
+        "cleanroom_terwilliger": "Not run (non-Terwilliger test)",
+        "elapsed_sec": 0.0003
+      }
+    },
+    {
+      "file": "ame_12_4_nonexist_shadow.json",
+      "cleanroom_ok": true,
+      "mode": "unmodified cleanroom_verify_sdp",
+      "detail": {
+        "status": "PASS",
+        "type": "rational_shadow",
+        "n": 12,
+        "d": 4,
+        "negative_shadows": [
+          [
+            0,
+            "-81/1024"
+          ]
+        ],
+        "elapsed_sec": 0.0018
+      }
+    },
+    {
+      "file": "ame_7_2_nonexist_sdp.json",
+      "cleanroom_ok": true,
+      "mode": "Mode2 unmodified PASS + Mode1 PASS (with in-memory int fix for cleanroom_terwilliger.py:98)",
+      "detail_mode1": {
+        "status": "PASS",
+        "n": 7,
+        "d": 2,
+        "symmetry_algebra": "S3_wr_S7",
+        "field": "Q",
+        "num_blocks": 40,
+        "block_dims": [
+          5,
+          7,
+          3,
+          6,
+          2,
+          4,
+          1,
+          2,
+          4,
+          7,
+          3,
+          5,
+          2,
+          3,
+          1,
+          1,
+          4,
+          6,
+          3,
+          4,
+          2,
+          2,
+          4,
+          5,
+          3,
+          3,
+          1,
+          1,
+          4,
+          4,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1
+        ],
+        "dual_objective": "-3611027/391378894848",
+        "cleanroom_terwilliger": "Verified clean-room Terwilliger weak duality: <B(x), Z> == -3611027/391378894848 < 0",
+        "elapsed_sec": 0.0203
+      },
+      "detail_mode2": {
+        "status": "PASS",
+        "n": 7,
+        "d": 2,
+        "symmetry_algebra": "S3_wr_S7",
+        "field": "Q",
+        "num_blocks": 40,
+        "block_dims": [
+          5,
+          7,
+          3,
+          6,
+          2,
+          4,
+          1,
+          2,
+          4,
+          7,
+          3,
+          5,
+          2,
+          3,
+          1,
+          1,
+          4,
+          6,
+          3,
+          4,
+          2,
+          2,
+          4,
+          5,
+          3,
+          3,
+          1,
+          1,
+          4,
+          4,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1
+        ],
+        "dual_objective": "-3611027/391378894848",
+        "cleanroom_terwilliger": "Not run (non-Terwilliger test)",
+        "elapsed_sec": 0.0059
+      }
+    },
+    {
+      "file": "ame_8_3_nonexist_sdp.json",
+      "cleanroom_ok": true,
+      "mode": "unmodified cleanroom_verify_sdp",
+      "detail": {
+        "status": "PASS",
+        "n": 8,
+        "d": 3,
+        "symmetry_algebra": "MacWilliams_Shadow_d3",
+        "field": "Q",
+        "num_blocks": 1,
+        "block_dims": [
+          1
+        ],
+        "dual_objective": "-64/81",
+        "cleanroom_terwilliger": "Not run (non-Terwilliger test)",
+        "elapsed_sec": 0.0009
+      }
+    },
+    {
+      "file": "ame_8_3_nonexist_shadow.json",
+      "cleanroom_ok": true,
+      "mode": "unmodified cleanroom_verify_sdp",
+      "detail": {
+        "status": "PASS",
+        "type": "rational_shadow",
+        "n": 8,
+        "d": 3,
+        "negative_shadows": [
+          [
+            0,
+            "-32/81"
+          ]
+        ],
+        "elapsed_sec": 0.0009
+      }
+    }
+  ],
+  "explicit_states": [
+    {
+      "problem": "AME(6,2)",
+      "num_equalities_zero_residual": 17,
+      "num_psd_blocks_verified": 31,
+      "worst_normalized_min_eig": -4.205189454561614e-16,
+      "num_orbits": 64,
+      "elapsed_sec": 0.013
+    },
+    {
+      "problem": "AME(4,3)",
+      "num_equalities_zero_residual": 13,
+      "num_psd_blocks_verified": 81,
+      "worst_normalized_min_eig": -1.3823400916610004e-16,
+      "num_orbits": 81,
+      "elapsed_sec": 0.205
+    },
+    {
+      "problem": "AME(6,3)",
+      "num_equalities_zero_residual": 20,
+      "num_psd_blocks_verified": 209,
+      "worst_normalized_min_eig": -1.3192163291474674e-16,
+      "num_orbits": 729,
+      "elapsed_sec": 5.241
+    },
+    {
+      "problem": "AME(10,3)",
+      "num_equalities_zero_residual": 37,
+      "num_psd_blocks_verified": 671,
+      "worst_normalized_min_eig": -2.1637354463759035e-16,
+      "num_orbits": 3755,
+      "elapsed_sec": 4.227
+    },
+    {
+      "problem": "AME(9,3)",
+      "num_equalities_zero_residual": 35,
+      "num_psd_blocks_verified": 490,
+      "worst_normalized_min_eig": -5.228425117034794e-16,
+      "num_orbits": 2510,
+      "elapsed_sec": 1.753
+    },
+    {
+      "problem": "AME(4,4)",
+      "num_equalities_zero_residual": 13,
+      "num_psd_blocks_verified": 65,
+      "worst_normalized_min_eig": -4.703002163276572e-16,
+      "num_orbits": 256,
+      "elapsed_sec": 0.114
+    },
+    {
+      "problem": "AME(6,4)",
+      "num_equalities_zero_residual": 20,
+      "num_psd_blocks_verified": 149,
+      "worst_normalized_min_eig": -4.981945729247645e-16,
+      "num_orbits": 4096,
+      "elapsed_sec": 1.551
+    },
+    {
+      "problem": "AME(10,4)",
+      "num_equalities_zero_residual": 37,
+      "num_psd_blocks_verified": 321,
+      "worst_normalized_min_eig": -2.1598263666710703e-16,
+      "num_orbits": 41956,
+      "elapsed_sec": 19.063
+    },
+    {
+      "problem": "AME(11,4)",
+      "num_equalities_zero_residual": 45,
+      "num_psd_blocks_verified": 406,
+      "worst_normalized_min_eig": -3.228862485391055e-16,
+      "num_orbits": 192700,
+      "elapsed_sec": 238.581
+    }
+  ],
+  "total_elapsed_sec": 138.336
+}
