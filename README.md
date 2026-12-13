@@ -1,6 +1,7 @@
 # Characteristic-Two Graph States Beyond $n=2q$, Algebraic Obstructions, and Level-2 Terwilliger Semidefinite Bounds for Absolutely Maximally Entangled States
 
 [![Lean 4 & Clean-Room Verification](https://github.com/Mehardeep-Singh-GG/quantum-code-records/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/Mehardeep-Singh-GG/quantum-code-records/actions/workflows/lean-verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25161359.svg)](https://doi.org/10.5281/zenodo.25161359)
 
 **Authors:** Mehardeep Singh (Shri Chaitanaya Educational Institutions, Chandigarh) and Gurarpit Singh (VIPS IPU Delhi)  
 **Manuscript:** [`paper/main.pdf`](paper/main.pdf) (26 pages, compiled from [`paper/main.tex`](paper/main.tex))
@@ -65,6 +66,7 @@ If you use these constructions, proofs, or verification artifacts, please cite t
   author       = {Mehardeep Singh and Gurarpit Singh},
   title        = {Characteristic-Two Graph States Beyond $n=2q$, Algebraic Obstructions, and Level-2 Terwilliger Semidefinite Bounds for Absolutely Maximally Entangled States},
   year         = {2026},
+  doi          = {10.5281/zenodo.25161359},
   howpublished = {\url{https://github.com/Mehardeep-Singh-GG/quantum-code-records}}
 }
 ```
