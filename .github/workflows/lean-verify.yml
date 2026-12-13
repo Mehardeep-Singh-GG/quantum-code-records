@@ -1,0 +1,61 @@
+name: Lean 4 & Clean-Room Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify certificate SHA-256 digests
+        run: |
+          cd certificates
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Independent Python verification (all balanced cuts + binary graph cross-check)
+        run: |
+          python3 verify/cleanroom_verify_fq_graph.py certificates/ame_15_8_fq_graph.json --binary-crosscheck
+          python3 verify/cleanroom_verify_fq_graph.py certificates/ame_17_8_fq_graph.json --binary-crosscheck
+
+      - name: Install Lean 4.16.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.16.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.16.0 formalization (lake build --wfail)
+        run: |
+          cd lean
+          lake build --wfail
+
+      - name: Assert Lean 4 kernel axioms (no sorryAx, no native_decide, no custom axioms)
+        run: |
+          cd lean
+          python3 - <<'PY'
+          import re, subprocess, sys
+          code = """import AmeRecord.Audit
+          #print axioms AmeRecord.Certificates.Cert_ame_15_8_fq_graph.graph_ame
+          #print axioms AmeRecord.Certificates.Cert_ame_17_8_fq_graph.graph_ame
+          #print axioms AmeRecord.Audit.promotedCertificateCount
+          """
+          res = subprocess.run(["lake", "env", "lean", "--stdin"], input=code, text=True, capture_output=True)
+          print(res.stdout)
+          if res.returncode != 0:
+              print(res.stderr, file=sys.stderr)
+              sys.exit(res.returncode)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in res.stdout.splitlines():
+              m = re.search(r"depends on axioms: \[(.*)\]", line)
+              if m:
+                  used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                  bad = used - allowed
+                  if bad:
+                      print(f"DISALLOWED AXIOMS: {bad}", file=sys.stderr)
+                      sys.exit(1)
+          print("ALL LEAN 4 KERNEL AXIOM CHECKS PASSED.")
+          PY
