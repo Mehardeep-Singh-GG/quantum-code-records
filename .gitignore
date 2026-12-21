@@ -19,6 +19,7 @@ paper/*.fdb_latexmk
 *.o
 *.dylib
 *.so
+scripts/.build/
 sdp/sdp_ipm
 sdp/exact_pair_enumerator
 sdp/modp_gram_inv

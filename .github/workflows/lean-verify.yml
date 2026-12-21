@@ -23,6 +23,9 @@ jobs:
           python3 verify/cleanroom_verify_fq_graph.py certificates/ame_15_8_fq_graph.json --binary-crosscheck
           python3 verify/cleanroom_verify_fq_graph.py certificates/ame_17_8_fq_graph.json --binary-crosscheck
 
+      - name: Reproducibility suite (witnesses, n=15..19 classification, unpruned n=17 scan, 12-component partition)
+        run: sh scripts/run_all.sh
+
       - name: Install Lean 4.16.0 via elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.16.0

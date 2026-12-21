@@ -1,0 +1,260 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[top=0.56in,bottom=0.56in,left=0.66in,right=0.66in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\parskip}{0.36em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\AME}{\operatorname{AME}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\!\langle #2 \rvert}
+\newcommand{\mysec}[1]{\par\vspace{0.62em}\noindent{\bfseries\normalsize #1}\par\nobreak\vspace{0.12em}{\color{gray!55}\hrule height 0.35pt}\vspace{0.24em}}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue!65!black}\bfseries,
+  commentstyle=\color{gray!70!black}\itshape,
+  stringstyle=\color{teal!60!black},
+  frame=single,
+  rulecolor=\color{gray!45},
+  backgroundcolor=\color{gray!5},
+  xleftmargin=0.4em,
+  xrightmargin=0.4em,
+  aboveskip=0.35em,
+  belowskip=0.25em,
+  showstringspaces=false,
+  columns=fullflexible,
+}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries Circulant Graph States for AME(15,8) and AME(17,8):\\[0.10em]
+  Shift-Inversion Symmetry and Exact Classification}\\[0.42em]
+  {\normalsize Mehardeep Singh$^{1}$ and Gurarpit Singh$^{2}$}\\[0.14em]
+  {\small $^{1}$Shri Chaitanaya Educational Institutions, Chandigarh, India \quad
+  $^{2}$VIPS--TC, GGSIPU, Delhi, India}\\[0.10em]
+  {\small December 2026 \;$\cdot$\; Four-page reading note}
+\end{center}
+\vspace{-0.3em}
+\hrule
+\vspace{0.46em}
+
+\textbf{Main result.} Over $\F_8 = \F_2[\alpha]/(\alpha^3 + \alpha + 1)$, we construct stabilizer states $\AME(15,8)$ ($[[15,0,8]]_8$) and $\AME(17,8)$ ($[[17,0,9]]_8$, $n = 2q + 1$) as symmetric zero-diagonal $\Z_n$-circulant graph states. Across all $(8^8 - 1)/7 = 2{,}396{,}745$ normalized length-$17$ half-rows, exactly $48$ win ($336$ raw; $4$ full $G_{17}$-classes), and \textbf{every winner satisfies $g(4d \bmod 17) = g(d)$}. Inside that $585$-row four-weight family, adjoining admissible shift-inversions $\Phi_s(\Gamma) = (\Gamma + sI)^{-1} - s^{-1}I$ partitions all $585$ rows into $12$ components: one winning component of size~$48$ cut out by $\Tr_{\F_{64}/\F_8}(\lambda_+^{-1}) = \Tr_{\F_{64}/\F_8}(\lambda_-^{-1})$ and $\{a,b\} \neq \{c,d\}$, and $11$ failing components.
+
+\mysec{1. Context and Scope}
+
+A pure state $\ket{\psi} \in (\C^D)^{\otimes n}$ is $\AME(n,D)$ if every reduced density matrix on $k := \lfloor n/2 \rfloor$ parties satisfies $\rho_A = D^{-k} I_{D^k}$ (equivalently a pure $[[n,0,k+1]]_D$ code). In the Huber--Wyderka table (snapshot \texttt{ef5c1064}, December~2026), prime powers $q = 2, 3, 4, 5, 7$ already cross $n = 2q$; at $q = 8$, that snapshot records existence through $n = 14$ (Grassl--R\"otteler, 2015, \S F). All nonexistence claims below apply only to symmetric zero-diagonal $\Z_n$-circulant $\F_8$-graph states.
+
+\mysec{2. Cut-Rank Criterion, Binary Lift, and Shift-Inversion}
+
+Let $q = 2^e$, $\Gamma = \Gamma^{\mathrm{T}} \in \F_q^{n \times n}$ with $\Gamma_{ii} = 0$, and $\Tr : \F_q \to \F_2$ the absolute trace. Set
+\[
+  \ket{\psi_\Gamma} = q^{-n/2} \sum_{x \in \F_q^n} (-1)^{\sum_{0 \le i < j < n} \Tr(\Gamma_{ij} x_i x_j)} \ket{x}.
+\]
+(For each site $i$ and $t \in \F_q$, shifting $x_i \mapsto x_i + t$ with phase $(-1)^{\Tr(t\sum_j \Gamma_{ij} x_j)}$ fixes $\ket{\psi_\Gamma}$, yielding $q^n$ commuting stabilizers.)
+
+\textbf{Cut-rank criterion.} \emph{For every bipartition $(A,T)$ with $|A| = k$ and $B := \Gamma[A,T]$ ($\Gamma[T,A] = B^{\mathrm{T}}$), $\ket{\psi_\Gamma}$ is $\AME(n,q)$ iff $\rank_{\F_q}(B) = k$ for all such $(A,T)$.}
+
+\emph{Proof.} Splitting $x = (x_A, x_T)$ writes the exponent as $Q_A(x_A) + Q_T(x_T) + \Tr(x_A^{\mathrm{T}} B x_T)$. In $\rho_A = \Tr_T\ketbra{\psi_\Gamma}{\psi_\Gamma}$, $Q_T$ cancels while $Q_A$ remains as a diagonal phase; using $-1 = 1$ in $\F_2$ inside $\Tr$,
+\[
+  \rho_A(x_A, x_A') = q^{-k}(-1)^{Q_A(x_A) + Q_A(x_A')} \cdot \mathbf{1}\!\big\{B^{\mathrm{T}}(x_A + x_A') = 0\big\}.
+\]
+Separability of $\F_q/\F_2$ cancels the sum over $x_T$ whenever $B^{\mathrm{T}}(x_A + x_A') \neq 0$. On the diagonal $\rho_A(x_A, x_A) = q^{-k}$; off the diagonal, any nonzero $v \in \ker(B^{\mathrm{T}})$ gives $\rho_A(v,0) = q^{-k}(-1)^{Q_A(v)} \neq 0$. Thus $\rho_A = q^{-k} I_{q^k}$ iff $\ker(B^{\mathrm{T}}) = \{0\}$, i.e., $\rank_{\F_q}(B) = k$. \hfill$\square$
+
+\textbf{Binary block lift.} Fixing an $\F_2$-basis $\{e_r\}$ of $\F_q$ with Gram matrix $G_{rs} = \Tr(e_r e_s)$ ($\det_{\F_2} G = 1$) and replacing each $\Gamma_{ij}$ by $(\Tr(\Gamma_{ij} e_r e_s))_{r,s}$ yields a binary graph state on $en$ qubits grouped into $n$ blocks of $e$ qubits (no within-block edges). By nondegeneracy of $\Tr$ and rank--nullity, every balanced block cut satisfies $\rank_{\F_2}(\widetilde{B}) = e\,\rank_{\F_q}(B)$, giving $45$ or $51$ qubits grouped into triples with block-cut ranks $21$ and $24$ (at $n = 17$, $24 \times 27$ block cuts, not arbitrary $25 \times 26$ cuts).
+
+\textbf{Support equivalence and shift-inversion.} Extension by zeros identifies $\ker(\Gamma[A, A^c]^{\mathrm{T}}) \cong \{v \in \F_q^n : \supp(v) \cup \supp(\Gamma v) \subseteq A\}$. For any $s \in \F_q$ with $\Gamma + sI$ invertible, put $M := (\Gamma + sI)^{-1}$ and $\Phi_s(\Gamma) := M - \operatorname{diag}(M)$. Since $sI$ and $\operatorname{diag}(M)$ preserve support, $u = (\Gamma + sI)v$ gives a bijection between these subspaces, so
+\[
+  \rank_{\F_q}\!\big(\Phi_s(\Gamma)[A, A^c]\big) = \rank_{\F_q}\!\big(\Gamma[A, A^c]\big)
+  \qquad \text{for every } A \subseteq \{0,\dots,n-1\}
+\]
+(an instance of the classical nullity theorem for complementary submatrices of an inverse: Fiedler--Markham 1986; Strang--Nguyen 2004). Note that cut-rank preservation alone does \emph{not} prove local-Clifford equivalence; we use $\Phi_s$ strictly as an explicit matrix equivalence relation.
+
+\newpage
+
+\mysec{3. Fourier Meaning of Multiplier-$4$ and Burnside Counts}
+
+Write a symmetric zero-diagonal $\Z_{17}$-circulant over $\F_8$ as $G(x) = \sum_{d=1}^8 g(d)(x^d + x^{17-d}) \in \F_8[x]/(x^{17}-1)$. Because $8^2 \equiv -4$, $8^4 \equiv -1$, and $8^8 \equiv 1 \pmod{17}$, we have $x^{17} - 1 = (x-1) f_+(x) f_-(x)$ with two irreducible self-reciprocal octics over $\F_2$ (and $\F_8$):
+\[
+  f_+(x) = x^8 + x^7 + x^6 + x^4 + x^2 + x + 1, \qquad
+  f_-(x) = x^8 + x^5 + x^4 + x^3 + 1,
+\]
+matching $\mathrm{QR}_{17} = \{\pm 1, \pm 2, \pm 4, \pm 8\}$ and $\mathrm{NQR}_{17} = \{\pm 3, \pm 5, \pm 6, \pm 7\}$. Setting $\lambda_\pm := G(x) \bmod f_\pm(x)$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1pt]
+  \item In char~$2$, $G(1) = \sum 2g(d) = 0$ identically; symmetry $G(x^{-1}) = G(x)$ gives a bijection $g \leftrightarrow (\lambda_+, \lambda_-) \in \F_{8^4}^2$.
+  \item Because $4 \equiv 8^6 \pmod{17}$ and $z^{8^4} = z$ on $\F_{8^4}$, we have $g(4d) = g(d) \iff \lambda_\pm^{8^2} = \lambda_\pm \iff (\lambda_+, \lambda_-) \in \F_{64}^2$.
+  \item For $s \in \F_8^\times$, $\Gamma + sI$ is invertible iff $s \notin \{\lambda_+, \lambda_-\}$. Then $M_{00} = s^{-1}$ identically (since $\Tr_{\F_{8^8}/\F_{8^4}}(z) = 0$ in char~$2$), $\Phi_{s^{-1}}(\Phi_s(\Gamma)) = \Gamma$, and the rescaled involution $\Psi_s(\Gamma) := s^2 \Phi_s(\Gamma)$ translates inverse eigenvalues $\mu_\pm := \lambda_\pm^{-1}$ by $\mu_\pm \mapsto \mu_\pm + s^{-1}$ (when $\lambda_\pm \neq 0$). Scaling and Frobenius conjugate (do \emph{not} commute with) $\Psi_s$: $c\Psi_s(\Gamma) = \Psi_{cs}(c\Gamma)$ and $\operatorname{Frob}(\Psi_s(\Gamma)) = \Psi_{s^2}(\operatorname{Frob}(\Gamma))$.
+\end{itemize}
+
+\textbf{Four chord pairs and Burnside counts.} The preimage subgroup $H = \langle \pm 4 \rangle = \{1,4,13,16\} \cong C_4 \le \Z_{17}^\times$ (order~$4$; quotient image $\langle \pm 4\rangle/\{\pm 1\} \cong C_2$, order~$2$) partitions $\{1,\dots,8\}$ modulo sign into $\{1,4\}$, $\{2,8\}$, $\{3,5\}$, $\{6,7\}$, giving half-rows $(a,b,c,a,c,d,d,b)$ and $(8^4-1)/7 = 585$ normalized candidates. For $H \le \Stab(g)$, $G_H = \Z_n \rtimes H$ permutes cut rows and columns, preserving rank. Burnside's lemma yields:
+\begin{align*}
+  n = 15,\ k = 7: &\quad M_{\mathrm{cyc}} = \tfrac{6{,}435}{15} = 429,
+                   \qquad M_{\mathrm{dih}} = \tfrac{6{,}435 + 15 \cdot 35}{30} = 232, \\
+  n = 17,\ k = 8: &\quad M_{\mathrm{cyc}} = \tfrac{24{,}310}{17} = 1{,}430,
+                   \qquad M_{\mathrm{dih}} = \tfrac{24{,}310 + 17 \cdot 70}{34} = 750,
+                   \qquad M_{C_4} = \tfrac{24{,}310 + 17 \cdot 70 + 34 \cdot 6}{68} = 378.
+\end{align*}
+(At even $n = 2k$, identifying complements $(A, A^c)$ and reflections gives unordered dihedral counts $257$ at $n=16$ and $765$ at $n=18$; at $n=19$, $2{,}494$. Every $17$-party affine map $i \mapsto (\pm 4i + s) \bmod 17$ fixes $1$ vertex and four $4$-cycles, hence $\binom{4}{2}=6$ subsets of size~$8$.)
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_star_orbits_3d.pdf}
+  \vspace{-0.5em}
+  \caption{\small Elevated vertex-$0$ stars of the two primary witnesses. \textbf{(a)}~$\AME(15,8)$ ($10$-regular, $g=[1,1,6,7,2,0,0]$); dashed lines mark the four absent central distances $d \in \{\pm 6, \pm 7\}$. \textbf{(b)}~$\AME(17,8)$ ($g=[1,2,5,1,5,2,2,2]$); the four $\langle\pm 4\rangle$-orbits sit on four elevation tiers, separating $\{\pm 2, \pm 8\}\mapsto 2$ (solid) from $\{\pm 6, \pm 7\}\mapsto 2$ (dashed).}
+  \label{fig:note-star}
+\end{figure}
+
+\newpage
+
+\mysec{4. Explicit Witnesses, $\F_8$ Table, and Witness Check}
+
+We fix $\F_8 = \F_2[\alpha]/(\alpha^3 + \alpha + 1)$, encoding $a_0 + a_1 \alpha + a_2 \alpha^2$ as $a_0 + 2a_1 + 4a_2 \in \{0,\dots,7\}$. Addition is bitwise XOR, the powers of $\alpha$ are $1, 2, 4, 3, 6, 7, 5$, the absolute trace is the constant bit $a_0$, and the trace Gram matrix in the basis $(1,\alpha,\alpha^2)$ is $\bigl(\begin{smallmatrix}1&0&0\\0&0&1\\0&1&0\end{smallmatrix}\bigr)$ ($\det_{\F_2} = 1$).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{\small Complete multiplication, inverse, and trace table of $\F_8 = \F_2[\alpha]/(\alpha^3 + \alpha + 1)$.}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+\toprule
+$u \cdot v$ & $0$ & $1$ & $2\,(\alpha)$ & $3\,(\alpha^3)$ & $4\,(\alpha^2)$ & $5\,(\alpha^6)$ & $6\,(\alpha^4)$ & $7\,(\alpha^5)$ & $u^{-1}$ & $\Tr(u)$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & -- & $0$ \\
+$1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $1$ & $1$ \\
+$2$ & $0$ & $2$ & $4$ & $6$ & $3$ & $1$ & $7$ & $5$ & $5$ & $0$ \\
+$3$ & $0$ & $3$ & $6$ & $5$ & $7$ & $4$ & $1$ & $2$ & $6$ & $1$ \\
+$4$ & $0$ & $4$ & $3$ & $7$ & $6$ & $2$ & $5$ & $1$ & $7$ & $0$ \\
+$5$ & $0$ & $5$ & $1$ & $4$ & $2$ & $7$ & $3$ & $6$ & $2$ & $1$ \\
+$6$ & $0$ & $6$ & $7$ & $1$ & $5$ & $3$ & $2$ & $4$ & $3$ & $0$ \\
+$7$ & $0$ & $7$ & $5$ & $2$ & $1$ & $6$ & $4$ & $3$ & $4$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2.5pt,topsep=2pt]
+  \item \textbf{$\AME(15,8)$ ($[[15,0,8]]_8$):} half-row $g[1\dots 7] = [1, 1, 6, 7, 2, 0, 0]$. Full first row:\\
+  $[0, 1, 1, 6, 7, 2, 0, 0, 0, 0, 2, 7, 6, 1, 1]$. Four central zeros at indices $6\text{--}9$ omit $\pm 6, \pm 7$ ($10$-regular, $75/105$ edges, lex-least $G_{15}$-rep \texttt{0101267}, proj.\ size~$12$, raw~$84$).
+  \item \textbf{$\AME(17,8)$ ($[[17,0,9]]_8$):} half-row $g[1\dots 8] = [1, 2, 5, 1, 5, 2, 2, 2]$ (\texttt{12515222}). Full first row:\\
+  $[0, 1, 2, 5, 1, 5, 2, 2, 2, 2, 2, 2, 5, 1, 5, 2, 1]$ ($136/136$ edges, weights $\{1,2,5\}$, lies in the $G_{17}$-class of \texttt{12212662}, proj.\ size~$12$, raw~$84$).
+\end{itemize}
+
+\textbf{Witness check.} Pure-Python exact Gaussian elimination over $\F_8$ modulo $x^3 + x + 1$ (\texttt{0b1011}) across every balanced bipartition, asserting zero rank-deficient cuts:
+\begin{lstlisting}
+from itertools import combinations
+
+def mul(a, b):
+    r = 0
+    for _ in range(3):
+        if b & 1:
+            r ^= a
+        a = (a << 1) ^ (0b1011 if a & 4 else 0)  # x^3 + x + 1
+        b >>= 1
+    return r
+
+def inv(a):
+    return next(x for x in range(1, 8) if mul(a, x) == 1)
+
+def full_rank(rows, m):
+    piv = 0
+    for c in range(m):
+        for r in range(piv, len(rows)):
+            if rows[r][c]:
+                rows[piv], rows[r] = rows[r], rows[piv]
+                break
+        else:
+            continue
+        s = inv(rows[piv][c])
+        p = [mul(x, s) for x in rows[piv]]
+        rows[piv] = p
+        for r in range(len(rows)):
+            if r != piv and rows[r][c]:
+                f = rows[r][c]
+                rows[r] = [x ^ mul(f, y) for x, y in zip(rows[r], p)]
+        piv += 1
+    return piv == len(rows)
+
+def check_circulant(half):
+    n, k = 2 * len(half) + 1, len(half)
+    row = [0] + half + half[::-1]
+    cuts = [(A, [j for j in range(n) if j not in A]) for A in combinations(range(n), k)]
+    bad = sum(not full_rank([[row[(j - i) % n] for j in T] for i in A], n - k) for A, T in cuts)
+    print(f"AME({n},8): checked {len(cuts)} cuts, rank-deficient = {bad}")
+    assert bad == 0
+
+check_circulant([1, 1, 6, 7, 2, 0, 0])        # AME(15,8)
+check_circulant([1, 2, 5, 1, 5, 2, 2, 2])     # AME(17,8)
+\end{lstlisting}
+
+\newpage
+
+\mysec{5. Classification, Exact Four-Weight Locus, and Open Questions}
+
+Let $G_n := (\F_8^\times \rtimes \Gal(\F_8/\F_2)) \times (\Z_n^\times/\{\pm 1\})$ act on nonzero half-rows by $g(d) \mapsto \lambda\, g(md \bmod n)^{2^r}$. These are parameter-space classes only, not local-Clifford classes.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{\small Exhaustive classification of symmetric zero-diagonal $\Z_n$-circulant $\F_8$-graph states for $15 \le n \le 19$ under $G_n$.}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & Cut orbits & Nonzero proj.\ rows & Full classes & Raw hits & Proj.\ hits & Full hit classes & $C_4$ proj.\ hits \\
+\midrule
+$15$ & $232$ & $299{,}593$ & $25{,}397$ & $2{,}352$ & $336$ & $28$ & -- \\
+$16$ & $257$ & $2{,}396{,}745$ & $203{,}005$ & $0$ & $0$ & $0$ & -- \\
+$17$ & $750$ & $2{,}396{,}745$ & $99{,}913$ & $336$ & $48$ & $4$ & $48$ \\
+$18$ & $765$ & $19{,}173{,}961$ & $2{,}131{,}821$ & $0$ & $0$ & $0$ & -- \\
+$19$ & $2{,}494$ & $19{,}173{,}961$ & $710{,}269$ & $0$ & $0$ & $0$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Unpruned check and the four $G_{17}$-classes.} A separate C++17 scan tested all $2{,}396{,}745$ normalized length-$17$ rows without pruning and recovered the same $48$ winners ($336$ raw). Every winner has strict stabilizer $\langle \pm 4 \rangle \cong C_4$ in $\Z_{17}^\times$ and quotient stabilizer $\langle \pm 4 \rangle / \{\pm 1\} \cong C_2$ in $\Z_{17}^\times/\{\pm 1\}$. Omitting Frobenius gives $12$ multiplier-only classes of size~$4$; including Frobenius gives \textbf{$4$ full $G_{17}$-classes of size~$12$} (raw size~$84$):
+\begin{center}
+  \texttt{12212552}, \qquad \texttt{12212662} \,(contains \texttt{12515222}), \qquad \texttt{12313662}, \qquad \texttt{12616332}.
+\end{center}
+Among the $99{,}860$ non-$C_4$ full classes, none succeeds (best pass $748/750$ dihedral orbits; two shift-inversion orbits of size~$8$).
+
+\textbf{Exact $12$-component partition of the $585$ four-weight rows.} Let $\sim$ be the cut-rank-preserving equivalence relation generated by $\F_8^\times$ scaling, $h = 3$, Frobenius, and all admissible shift-inversions $\Phi_s$ ($s \in \F_8^\times$, $s \notin \{\lambda_+, \lambda_-\}$). Across all $585 \times 7 = 4{,}095$ pairs $(\Gamma, s)$, $3{,}968$ are admissible and $127$ singular. The relation $\sim$ partitions the $585$ rows into \textbf{exactly $12$ connected components} (distinct from the $12$ multiplier-only classes among the $48$ winners):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1pt]
+  \item \emph{6 components ($137$ rows), $\lambda_+ \in \F_8$ or $\lambda_- \in \F_8$:} reps $(0,0,0,1)$ [28], $(0,0,1,1)$ [2], $(0,0,1,2)$ [84], $(0,1,1,1)$ [16], $(1,1,1,1)$ [1], $(1,1,2,2)$ [6]. All fail analytically over every char-$2$ field via weight-$6$ codewords of $((x-1)f_\mp)$ (or rank~$1$ for $(1,1,1,1)$).
+  \item \emph{1 component ($16$ rows), $\{a,b\} = \{c,d\}$:} rep $(0,1,0,1)$. Fails analytically over every char-$2$ field via $v_0 = e_0 + e_1$ (for $a=c,b=d$) and $v_1 = e_0 + e_3$ (for $a=d,b=c$), each with $|\supp(v) \cup \supp(\Gamma v)| \le 8$.
+  \item \emph{4 components ($96$ rows each, $384$ total), $v \neq 1$:} reps $(0,1,0,2)$, $(0,1,0,3)$, $(0,1,1,2)$, $(0,1,2,1)$. Each is excluded by an explicit failing $8$-subset $A$ and nonzero kernel vector $w$ with $|\supp(w) \cup \supp(\Gamma w)| = 8$.
+  \item \emph{1 winning component ($48$ rows), rep $(1,2,2,5)$:} connected by $(1,2,2,5) \xrightarrow{h=3} (1,7,1,5) \xrightarrow{\Phi_3} (1,2,5,2)$ to our certified witness \texttt{12515222}, proving all $48$ rows succeed by cut-rank invariance of $\sim$.
+\end{itemize}
+
+\textbf{Exact closed-form locus.} Writing $\lambda_+ = (b+c+d)+(a+b)\omega_+$ and $\lambda_- = (d+a+b)+(c+d)\omega_-$ ($\omega_\pm^2 + \omega_\pm + 1 = 0$), and $\mu_\pm = \lambda_\pm^{-1} = x_\pm + y_\pm \omega_\pm$, the winning component is precisely the set
+\[
+  \lambda_+, \lambda_- \in \F_{64} \setminus \F_8, \qquad
+  \Tr_{\F_{64}/\F_8}(\lambda_+^{-1}) = \Tr_{\F_{64}/\F_8}(\lambda_-^{-1}), \qquad
+  \{a,b\} \neq \{c,d\}
+\]
+(equivalently $\lambda_+^{-1} + \lambda_-^{-1} \in \F_8$ and $\{a,b\} \neq \{c,d\}$). Scaling the common trace $y_+ = y_- = 1$ gives $(x_+, x_-) \in \F_8^2$ ($64$ pairs) minus $x_+ + x_- \in \{0,1\}$ ($16$ pairs), directly counting $64 - 16 = 48$.
+
+\textbf{Exact proof boundaries and open questions.} (i)~Sufficiency for all $48$ rows is reduced analytically to one certified witness (\texttt{12515222}); inside the $585$-row slice, seven failing components are excluded analytically and four by explicit kernel witnesses. (ii)~We do \emph{not} claim local-Clifford equivalence from $\sim$ alone. (iii)~\emph{Open:} Can one prove without exhaustive enumeration that every winning symmetric $\Z_{17}$-circulant over $\F_8$ satisfies $g(4d \bmod 17) = g(d)$, and exclude the four $v \neq 1$ components symbolically without checking four orbit representatives?
+
+\vspace{0.50em}
+\hrule
+\vspace{0.30em}
+{\footnotesize\raggedright \textbf{Verification archive.} Left-inverse JSON certificates ($429$ and $1{,}430$ cyclic orbits), C++17 and Python scripts (including the $12$-component audit and all $11$ failing kernel witnesses), binary block-lift checks, and Lean~4.16.0 proofs (\texttt{Cert\_ame\_15\_8\_fq\_graph.graph\_ame}, \texttt{Cert\_ame\_17\_8\_fq\_graph.graph\_ame}; certifying the two witnesses via left inverses and dihedral coverage, not the converse, shift-inversion partition, or $n = 15$--$19$ enumeration) are archived at \url{https://github.com/Mehardeep-Singh-GG/quantum-code-records} (Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25161359}{\nolinkurl{10.5281/zenodo.25161359}}).\par}
+
+\end{document}
